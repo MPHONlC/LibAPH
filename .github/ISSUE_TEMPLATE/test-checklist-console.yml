@@ -1,0 +1,63 @@
+name: "\u2705 LibAPH Test Checklist (Console)"
+description: Run through LibAPH's Console test checklist and report results
+title: '[TEST][Console] '
+labels:
+- testing
+assignees:
+- MPHONlC
+body:
+- type: markdown
+  attributes:
+    value: Thanks for testing **LibAPH** on Console! Check off everything you actually tested and confirmed working. Anything broken or partly working, describe it in the notes field at the end instead of checking it off.
+- type: input
+  id: version
+  attributes:
+    label: Add-on version
+    placeholder: e.g. 2026.09.29.21.48
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Platform
+    options:
+    - Console (Xbox)
+    - Console (PlayStation)
+  validations:
+    required: true
+- type: checkboxes
+  id: console_tests
+  attributes:
+    label: Console tests confirmed working
+    options:
+    - label: 'Load: Log in with LibAPH and all your add-ons enabled.'
+    - label: 'Dialogs: Open any add-on status window (ALC or PermMemento), then run that add-on''s setup wizard (/alcwizard or /pmemwizard).'
+    - label: 'Theme: Open the APH-Profiler results window and the AoM category manager (/libcategories on PC).'
+    - label: 'Key hints: Open APH-Search from the main menu and look at the button hints.'
+    - label: 'Right-stick mover: In ALC or PermMemento settings pick Move UI (Right Stick) and move the right stick.'
+    - label: 'Left-stick resize: Open the APH-Profiler results HUD, press L3 and move the left stick.'
+    - label: 'Text entry: Open APH-Search on console and select its text box.'
+    - label: 'Chat output: Run /alcclean (Chat Logs on) or /pmemcur on console.'
+    - label: 'Library warning: Disable LibAddonMenu-2.0 (PC) or LibHarvensAddonSettings (console), keep ALC on, reload.'
+    - label: 'Status lines under the compass: Start an ALC Benchmark test, an APH-Profiler timed scan and an APH-FPSGraph recording so all three run at once, then let the Profiler scan finish.'
+    - label: 'No Add-On Settings on console: Press the Menu button.'
+    - label: 'Blink on arrival: Pick a skill in APH-Search, and pick Clemency in the APH-Stats panel.'
+    - label: 'Bug report on console: Type /libaphbugreport.'
+    - label: 'Bug report ends: Type /libaphbugreport and hold the D-pad down until it stops, then up.'
+    - label: 'Bug report Options: In the bug report press Y and try What to include, Search and Report Bug.'
+    - label: 'Bug report QR code: In the bug report press Y and choose QR Code. Scan it with a phone. Turn the parts with the D-pad or LB and RB, then press B.'
+    - label: 'Bug report and menus: With the bug report open, open the main menu, then close it. Press B, then open and close the main menu again.'
+    - label: 'Settings trigger jumps: Open Settings, Add-Ons, APH-Stats (or another APH add-on) and press RT, then LT, then hold RT. Open a confirm in that panel and press RT. Then open a panel by another author and press RT.'
+    - label: 'Settings notes in tooltips: Open APH-Profiler''s settings and move over Start Recording, then over the setting after it.'
+    - label: 'Search all settings: Open Settings, Add-Ons and choose Search all settings. Type part of a setting''s name and press A. Change one of the results, then go back and open that add-on''s own settings. Search again for words nothing matches.'
+    - label: 'Recently changed: Change one setting in each of two add-ons'' settings under Settings, Add-Ons, going back each time, and open a third add-on''s settings without changing anything. Log out and back in, then open Recently changed.'
+    - label: 'Settings scroll spot: Open an APH add-on''s settings, go down a few rows and back out. Load in again and open it.'
+    - label: 'Background work per frame: Open Settings, Add-Ons, LibAPH. Turn off Adaptive, set Background work per frame (ms) to 6, log out, log back in and open the panel again. Then turn Adaptive on, turn it off once more and look at the slider.'
+    - label: 'LibAPH panel Reset to Defaults: Open Settings, Add-Ons, LibAPH. Turn off Adaptive and set the slider to 6, then choose Reset to Defaults. Choose Bug Report.'
+    - label: 'LibAPH settings library warning: Disable LibHarvensAddonSettings, log out and back in, then do it again. Enable it and log in.'
+- type: textarea
+  id: notes
+  attributes:
+    label: Anything broken, partly working, or not tested
+    description: 'One line per issue: which test, what happened instead of Expected.'
+    placeholder: 'e.g. PC-L-04 Bug report: popup opened but API version line was blank'
