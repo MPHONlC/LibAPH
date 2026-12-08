@@ -556,7 +556,7 @@ function LibAPH.QRCodeSize(version)
 	return 4 * version + 17
 end
 
-function LibAPH.NewQRCode(text, opts)
+local function NewQRCode(text, opts)
 	if type(text) ~= "string" then return nil, "text" end
 	opts = opts or {}
 	local max_version = opts.maxVersion or MAX_VERSION
@@ -573,8 +573,10 @@ function LibAPH.NewQRCode(text, opts)
 	return code
 end
 
+LibAPH.NewQRCode = NewQRCode
+
 function LibAPH.EncodeQRCode(text, opts)
-	local code, reason = LibAPH.NewQRCode(text, opts)
+	local code, reason = NewQRCode(text, opts)
 	if not code then return nil, reason end
 	return code:Finish()
 end
