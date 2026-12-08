@@ -1,4 +1,4 @@
-### Version 2026.12.09.00.07 [ December 9th 2026 ]
+### Version 2026.12.09.01.04 [ December 9th 2026 ]
 *   **Scheduler:**
     *   Jobs take turns across frames, so one heavy step no longer holds up the jobs after it.
     *   Added adaptive = true: the budget grows 1 ms per smooth frame to 12 ms (10 on console) and halves on a drop.

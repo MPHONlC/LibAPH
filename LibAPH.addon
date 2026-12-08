@@ -1,8 +1,8 @@
 ## Title: LibAPH
 ## Description: Helper library for my addons.
 ## IsLibrary: true
-## AddOnVersion: 26120900
-## Version: 2026.12.09.00.07
+## AddOnVersion: 26120901
+## Version: 2026.12.09.01.04
 ## Author: |ca500f3A|r|cb400e6P|r|cc300daH|r|cd200cdO|r|ce100c1NlC|r
 ## APIVersion: 101051 101052
 ## OptionalDependsOn: LibAddonMenu-2.0 LibHarvensAddonSettings
