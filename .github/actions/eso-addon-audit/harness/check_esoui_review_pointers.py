@@ -123,6 +123,8 @@ for project in audit_env.targets():
         full = "%s/%s" % (project, rel)
         if ext.lower() not in ALLOWED and stem.lower() not in DOC_STEMS:
             bad.append("%s: %s file type is not on ESOUI's list (.txt .addon .lua .xml .dds .slug .font .md .pdf); add it to .build-ignore or remove it" % (full, ext or "a file without an extension"))
+        if rel.split("/")[0] == "EditorSupport":
+            continue
         if ext.lower() in (".lua", ".xml") and rel not in loaded:
             bad.append("%s: no manifest line or XML Script/Include loads it, so it ships as dead code; remove it or load it" % full)
         if ext.lower() == ".lua":

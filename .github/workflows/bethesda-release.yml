@@ -87,7 +87,7 @@ jobs:
       - name: Build addon zip (excludes anything in .build-ignore)
         run: |
           mkdir -p /tmp/build/LibAPH
-          rsync -a --exclude-from=.build-ignore --exclude='.*' --exclude='__*' ./ /tmp/build/LibAPH/
+          rsync -a --exclude-from=.build-ignore --exclude='.*' --exclude='__*' --exclude='EditorSupport' ./ /tmp/build/LibAPH/
           cd /tmp/build && zip -r LibAPH-${{ steps.version.outputs.display_version }}.zip LibAPH
           echo "zip_file=/tmp/build/LibAPH-${{ steps.version.outputs.display_version }}.zip" >> "$GITHUB_ENV"
 

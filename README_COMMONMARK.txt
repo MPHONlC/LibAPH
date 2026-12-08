@@ -29,6 +29,7 @@ Optionals for additional features:
 - Memory Cleanup: the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
 - Saved Records: packs long number lists for SavedVariables, rounds results and seals them so edits show
 - Build Hashes: /libaphhash shows the release build hash of every add-on that reports one, and the SHA-256 of each of its files
+- Bug Report: /libaphbugreport opens LibAPH's own bug report popup
 - Kept Key Bindings: keeps changed key bindings as defaults in an add-on's own save, so they stop counting toward the game's limit
 - Status Line: a one-line text overlay at the top right of the screen, and label text that is only set when it changes
 - Text Fitting: wraps text into lines that fit, shrinks one-line text until it fits, and keeps text above graph lines
@@ -38,10 +39,6 @@ Optionals for additional features:
 - House Travel: house destinations, random picks, and jumps that report when they fail
 - Graphs: pooled drawing for graphs that redraw often, with axis-step and time-tick helpers
 
-
-## API Reference
-
-The full API reference, with an example for every part, is on the ESOUI page: https://www.esoui.com/downloads/info4917-LibAPH.html
 
 **Console Testing Notes:** This addon was developed and tested on **PC / Steam Deck** (using Force Console Flow for console testing).
 
