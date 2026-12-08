@@ -26,7 +26,7 @@ local GetDisplayName = GetDisplayName
 
 local LibAPH = LibAPH or {}
 _G["LibAPH"] = LibAPH
-LibAPH.VERSION = "2026.12.08.22.55"
+LibAPH.VERSION = "2026.12.08.23.17"
 
 function LibAPH.L(key, ...)
 	local id = _G["SI_LIBAPH_" .. key]
