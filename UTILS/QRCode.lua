@@ -14,6 +14,7 @@
     See LICENSE.md for full terms and maintenance exceptions.
 ]]
 
+local LibAPH = LibAPH
 local floor = math.floor
 local ceil = math.ceil
 local abs = math.abs

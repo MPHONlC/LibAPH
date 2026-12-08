@@ -14,6 +14,7 @@
     See LICENSE.md for full terms and maintenance exceptions.
 ]]
 
+local LibAPH = LibAPH
 local assert = assert
 local collectgarbage = collectgarbage
 local GetTotalUserAddOnCPUTimeUsedNowMS = GetTotalUserAddOnCPUTimeUsedNowMS
