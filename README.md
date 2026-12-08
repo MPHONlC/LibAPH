@@ -4,7 +4,7 @@
 
 *Helper library for my addons.*
 
-![Version](https://img.shields.io/badge/version-2026.11.25.04.17-9CD04C?style=flat-square)
+![Version](https://img.shields.io/badge/version-2026.12.08.23.31-9CD04C?style=flat-square)
 ![ESO API](https://img.shields.io/badge/ESO%20API-101051%20%7C%20101052-00FFFF?style=flat-square)
 ![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-fa9c1b?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-PC%20%7C%20Xbox%20%7C%20PlayStation-FF69B4?style=flat-square)
@@ -75,10 +75,6 @@ local status = LibAPH.CreateStatusWindow({ name = "MyAddonUI", title = "My Addon
 LibAPH.RegisterAddonDependencies("MyAddon", { "LibAPH" }, { "LibAddonMenu-2.0" })
 LibAPH.Schedule("MyAddon_Cleanup", function() --[[ heavy work, one chunk per frame ]] end)
 ```
-
-## Editor Support
-
-The GitHub and ESOUI release zips have an `EditorSupport` folder with autocomplete and hover help for LibAPH's functions in VS Code, IntelliJ and other JetBrains IDEs, and Notepad++. Its `README.txt` says how to set each one up. The game never loads it.
 
 > [!WARNING]
 > **Console Testing Notes:** This addon was developed and tested on **PC / Steam Deck** *(using Force Console Flow for console testing)*.
