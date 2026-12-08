@@ -1144,6 +1144,7 @@ function LibAPH.CreateCopyTextBox(opts)
 		lower_text = string.lower(plain_text)
 		search_pos = 1
 		status_lbl:SetText("")
+		eb:SetMaxInputChars(zo_max(opts.maxInputChars or 4000, #plain_text))
 		eb:SetText(plain_text)
 		layout_text = eb:GetText()
 		fit.version = fit.version + 1
