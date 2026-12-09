@@ -15,6 +15,8 @@ Optionals for additional features:
 
 [LIST]
 [*] [b]Window & Theme[/b] - resizable status/scroll-list windows with a shared flat theme
+[*] [b]Add-On Settings in Gamepad Mode[/b] - LibAddonMenu-2.0 and LibHarvensAddonSettings pages open from the main menu's Add-On Settings entry on PC in gamepad mode, the same way they do on console
+[*] [b]Search All Settings & Recently Changed[/b] - two entries at the top of the add-on settings list, in keyboard and gamepad mode: one finds settings by name inside every add-on's page, the other lists the last ten settings you changed this week. Neither runs anything until you open it. Each add-on's settings page also reopens where you stopped scrolling, kept per server
 [*] [b]Console Support[/b] - right-stick window drag/resize, console text-entry and picker dialogs
 [*] [b]Context Menu & Search Bar[/b] - multi-level context menu, movable expanding search bar, key-hint icons
 [*] [b]Module Manager[/b] - soft-disables individual add-on files and rebuilds the Client Info file list
@@ -26,7 +28,7 @@ Optionals for additional features:
 [*] [b]Bug Reporting[/b] - a shared [color=#00FFFF]/xxxbugreport[/color] popup format used by every add-on
 [*] [b]QR Codes[/b] - shows any text as a QR code in its own window, in parts when it's long; bug report boxes get a QR Code button
 [*] [b]Activity Triggers[/b] - a shared table of "is the player doing X" checks
-[*] [b]Scheduler[/b] - spreads work across frames within a time budget, loops and sorting across frames, staged add-on init
+[*] [b]Scheduler[/b] - spreads work across frames within a time budget, loops and sorting across frames, staged add-on init, with an Adaptive switch and a per-frame slider in LibAPH's settings
 [*] [b]Memory Cleanup[/b] - the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
 [*] [b]Saved Records[/b] - packs long number lists for SavedVariables, rounds results and seals them so edits show
 [*] [b]Build Hashes[/b] - /libaphhash shows the release build hash of every add-on that reports one, and the SHA-256 of each of its files

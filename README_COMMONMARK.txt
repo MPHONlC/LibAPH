@@ -14,6 +14,7 @@ Optionals for additional features:
 ## Features
 
 - Window & Theme: resizable status/scroll-list windows with a shared flat theme
+- Search All Settings & Recently Changed: two entries at the top of the add-on settings list: one finds settings by name inside every add-on's page, the other lists the last ten settings you changed this week. Neither runs anything until you open it. Each add-on's settings page also reopens where you stopped scrolling, kept per server
 - Console Support: right-stick window drag/resize, console text-entry and picker dialogs
 - Context Menu & Search Bar: multi-level context menu, movable expanding search bar, key-hint icons
 - Module Manager: soft-disables individual add-on files and rebuilds the Client Info file list
@@ -25,7 +26,7 @@ Optionals for additional features:
 - Bug Reporting: a shared /xxxbugreport popup format used by every add-on
 - QR Codes: shows any text as a QR code in its own window, in parts when it's long; bug report boxes get a QR Code button
 - Activity Triggers: a shared table of "is the player doing X" checks
-- Scheduler: spreads work across frames within a time budget, staged add-on init
+- Scheduler: spreads work across frames within a time budget, staged add-on init, with an Adaptive switch and a per-frame slider in LibAPH's settings
 - Memory Cleanup: the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
 - Saved Records: packs long number lists for SavedVariables, rounds results and seals them so edits show
 - Build Hashes: /libaphhash shows the release build hash of every add-on that reports one, and the SHA-256 of each of its files
