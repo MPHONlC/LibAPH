@@ -92,6 +92,7 @@ LibAPH.Schedule("MyAddon_Cleanup", function() --[[ heavy work, one chunk per fra
 - `CreateCopyTextBox(opts)` on console and in gamepad mode: button hints, sticks move and resize the box, Y opens Options; `esouiBugReport` and `links` add Report Bug and the add-on's links there. (Select All and Pastebin PC only)
 - `CreateCopyTextBox(opts)`: `esouiBugReport` or `qrCode` adds QR Code button (Options entry with controller) that shows box's text as QR code and redraws it when text changes
 - `OpenPastebin(win)` / `ConfirmOpenPastebin(win)`: opens (or confirms opening) external pastebin link; `win` steps aside in keyboard UI until the game's link confirm is answered
+- `PASTEBIN_URL`: pastebin address those open
 - `OpenBugList(win)` / `ConfirmOpenBugList(win)`: opens (or confirms opening) ESOUI bug list; `win` steps aside in keyboard UI until the game's link confirm is answered
 - `StepActiveSearch(direction)`: cycles a search box's matches forward/backward
 - `AddButtonHoverEffects(control, baseColor)`: adds the hover/press color states to a button
@@ -397,6 +398,7 @@ end
 - `ShowQRCode(opts)` / `UpdateQRCode(owner, text)` / `HideQRCode()` / `IsQRCodeShown()`: shows `opts.text` as QR code in its own window under `opts.title`; `opts.owner` closes it with that window; long text splits into parts that Previous and Next, D-pad or LB and RB turn; B closes it
 - `NewQRCode(text, opts)`: QR encoder (byte mode, level L, versions 1 to 40) that builds one step per `code:Step()` until `code:IsDone()`, then `code:IsDark(x, y)` reads modules; returns nil, "too long" when text doesn't fit `opts.maxVersion`
 - `EncodeQRCode(text, opts)`: same code, built at once
+- `QR_CODE_MAX_VERSION`: largest QR code version encoder builds (40)
 - `SplitQRCodeText(text, maxBytes)`: splits text into equal parts that fit, at line break where it can, never inside character
 - `QRCodeCapacity(version)` / `QRCodeSize(version)`: bytes that fit and modules per side
 
@@ -410,6 +412,8 @@ end
 - `ForceControllerKeybindIcons()`: forces controller-button icons instead of keyboard keys
 - `AskText(spec)`: asks for text with the gamepad entry in gamepad mode and a keyboard dialog otherwise. spec takes id, title, body, prompt, initial, maxChars, onConfirm and onClosed
 - `ShowGamepadTextEntry(opts)` / `ShowGamepadPicker(opts)`: console text entry and picker dialogs; `allowEmpty = true` lets A accept empty text entry
+- `GAMEPAD_TEXT_ENTRY_DIALOG` / `GAMEPAD_PICKER_DIALOG` / `GAMEPAD_OPTIONS_DIALOG`: dialog names behind those three, for `ZO_Dialogs_IsShowing` or `ZO_Dialogs_ReleaseDialog`
+- `RefreshGamepadTextGhost()`: reads suggestion for open text entry again after its list changed; returns true when suggestion shows
   - optional `opts.textType`: edit box text type, such as `TEXT_TYPE_NUMERIC` (default `TEXT_TYPE_ALL`)
   - optional `opts.onOptions(text)`: adds Y, which closes the box and passes on the typed text; `opts.optionsText` names the button (default Options)
 - `ShowGamepadOptions(opts)`: gamepad list of ticks and choices under headers. Rows take `header`, `text`, `hint` and either `checkbox` with `checked()` and `onToggle(now)`, or `callback(index)`; a tick flips in place and the list keeps its row. Takes `opts.title`, `opts.rows`, `opts.selected` and `opts.onCancel`
@@ -479,11 +483,13 @@ end)
 - `ShowContextMenu(control, entries, opts)` / `CloseContextMenu()` / `CloseContextMenuLevel()`: opens/closes the multi-level menu; it opens beside `opts.window` (or `control`): on the side (below, above, left or right) where the whole menu fits and the screen is most open, else the roomier of below and above, then inside, with `opts.gap`, `opts.belowGap` and `opts.aboveGap` keeping room for hint bars
 - `PlaceContextMenuBeside(window, opts)`: moves the open menu beside another window in the same order, with the same `opts`
 - `IsContextMenuOpen()` / `GetContextMenuDepth()` / `GetContextMenuRowCount(level)` / `GetContextMenuPlacement(level)`: menu-state queries
+- `GetContextMenuTooltipText()`: text of tooltip shown beside open menu row, or nil
 - `RefreshContextMenu()`: rebuilds the currently open menu in place
 - `ContextMenuRowClicked(row)` / `ContextMenuRowEntered(row)` / `MoveContextMenuFocus(direction)` / `ActivateContextMenuFocus()`: row interaction and console focus movement
 - `UseContextMenuForCombo(container, build, opts)`: adapts a combo box to open through this context menu
 - `GroupedChoiceEntries(groups, opts)` / `ShowGroupedChoiceMenu(control, groups, opts)`: a long list of choices split into one scrollable submenu per group (e.g. Default Categories / User Categories), with the current choice ticked and its group colored
 - `RegisterInventoryMenu(name, build)`: adds entries to the game's right-click menu on inventory items; `build(inventorySlot, add)` runs while the game builds that menu, and `add(text, callback)` puts an entry in it through the game's own slot actions, so the menu is laid out once. Registering the same name again replaces its builder. (PC only)
+- `RegisterItemTooltipLine(name, keyboard, pad)`: adds lines to item tooltips; `keyboard(tooltip, bag, slot)` and `pad(tooltip, bag, slot)` run for keyboard and gamepad tooltips, and registering same name again replaces both
 
 </details>
 
@@ -492,6 +498,7 @@ end)
 
 - `CreateSearchBar(opts)`: a movable search bar that expands into a match palette, with a console route. `opts.emptyHint(text, scope)` returns a tooltip for a search that finds nothing. With a controller, Y in the search box opens Options: recent searches, `opts.menuExtras`, Active scope and a tick for every `opts.scopeToggles` scope, grouped like the keyboard menu
 - `CreateKeyHints(parent, name, hints)`: shows the game's key icons, drawn key caps, or controller button hints
+- `GetKeyIconPath(key, gamepad)`: game's icon path for key code, gamepad icon when `gamepad` is true, else keyboard or mouse icon
 - `CreatePadHintBar(name, opts)`: a controller hint bar under a window (above it when there's no room), one line per hint so the button icons never overlap, drawn just above the add-on's own windows (`opts.parent`, the owner and any `opts.above` controls or functions) on their tier and layer, and hidden while `opts.parent` is hidden; `:Show(owner, parts)` returns the room it takes below and above, `:Hide()`, `:GetText()`, `:IsShown()`
 
 </details>
@@ -576,6 +583,7 @@ end)
 - `BuildLibraryWarning(templates, fullName, shortName, ver, enabled, requiredVer, consequence)` / `BuildLibraryWarningFromData(...)`: builds the missing/disabled/outdated-library warning text (dialog + CSA + chat)
 - `CheckSettingsLibraries(opts)` / `WarnOnceAboutLibraries(saved, alerts, print_alert)` / `ShowMissingLibraryWarning(opts)`: builds the alerts for LibAddonMenu-2.0 and LibHarvensAddonSettings, prints them once per saved table, or shows them in one dialog
 - `CheckSelfVersion(store, currentVersion, opts)`: detects if this add-on's own AddOnVersion changed since last load
+- `VERSION`: LibAPH's own version as `YYYY.MM.DD.HH.mm` string
 - `CheckAddonVersions(knownVersions, warnedTable, onMismatch)`: compares known dependent add-ons' versions against a reference table
 
 </details>
@@ -586,6 +594,7 @@ end)
 - `SetAddonMetadataProvider(provider)`: registers how to fetch an add-on's own metadata for reports
 - `CreateAddonBugReporter(opts)`: builds a ready-to-use `/xxxbugreport` popup for one add-on
 - `CreatePanelBugReporter(opts)`: builds bug report for add-on's settings panel. Takes `addonName`, `title`, `version`, `boxName`, `links` (panel header), `controls` (table or function) and optional `settingsLabel`; the controls fill the report's Settings part
+- `BUG_REPORT_MAX_CHARS` / `BUG_REPORT_TITLE` / `PASTEBIN_MESSAGE`: bug report text cap (50,000 characters), box title and pastebin hint, both localized
 - `BugReportButton(reporter)`: full-width red BUG REPORT button for LAM panel; put it first
 - `ConsoleBugReportSetting(lhas, reporter)`: same button as LibHarvensAddonSettings setting
 - `OpenBugReport(reporter)`: opens that reporter's bug report
@@ -594,6 +603,7 @@ end)
 - `GetLiveApiLine()`: the current live API version, formatted
 - `BuildEnabledAddonsReport()` / `BuildEnvironmentReport()`: lists every enabled add-on/library, one line each: `- Name / Version <version> / AddOnVersion <number> / API <API versions> (current) / Build <first 16 hash characters>`; Version and the API numbers come from `GetManifest` or the metadata provider and are left out when neither has them
 - `DefaultBugReportSections(hasErrors, sectionsOn)` / `BuildBugReportSections(opts)` / `BuildBugReportText(opts)` / `RenderBugReport(sections, enabled)`: assembles the final report text
+- `BUG_REPORT_SECTIONS`: every bug report section as `{ key, label, defaultOff }`, in report order; keys are what `sectionsOn` takes
 - `BuildMemoryReport()`: the Memory Usage section (Lua and add-on pool memory, plus the add-on memory limit where the game has one); it starts off in the section dropdown unless the copy box gets `sectionsOn = { memory = true }`
 - `FitBugReportText(text)`: trims a report to fit the SavedVariables character limit
 
@@ -619,7 +629,9 @@ end)
 - `OpenLinkHidingWindows(windows, url)`: opens link through the game's confirm dialog; in keyboard UI it hides given windows until the confirm is answered (click, focus back, browser closed, or 20 s at most), so it never opens behind them. Gamepad UI leaves windows as they are
 - `ConsoleLinkControls(header)`: builds Links header and one button for each website, feedback, translation and donation link in a LAM panel header. (console only, empty elsewhere)
 - `AppendConsoleLinks(controls, header)`: adds those buttons to the end of a controls table and returns the table
+- `FoldConsoleNotes(controls, title)` / `FoldConsoleLabels(lhas, settings, title)`: on console, moves LibAddonMenu-2.0 description notes or LibHarvensAddonSettings labels into tooltip of setting after them; notes with no setting after them become one label that holds them. Returns list unchanged on PC
 - `ConsoleLinkSettings(lhas, header)`: Links section and one button for each link in LAM panel header, as LibHarvensAddonSettings settings. (console only, empty elsewhere)
+- `LINK_KINDS`: link keys those buttons read from `header`, in button order: `website`, `feedback`, `translation`, `donation`
 - `ESOUI_BUG_REPORT_URL`: ESOUI bug report page
 - `ESOUI_BUG_LIST_URL`: ESOUI bug list
 
@@ -647,6 +659,7 @@ end)
 <summary><b>Add-on Manager Helpers</b> (<code>HELPERS/AddonManager.lua</code>, <code>UTILS/Platform.lua</code>)</summary>
 
 - `EnableRequiredDependencies(index, setEnabled, onEnabled)` / `EnableAddonWithDependencies(index, setEnabled, onEnabled)`: enables an add-on along with its dependencies
+- `BuildAddonIndexByName()`: returns `{ [name] = index }` for every add-on in game's add-on list
 - `GetPlatformString()` / `GetPlatformServiceName()`: platform and storefront detection
 - `GetKeybindMarkup(action)`: the bound key for an action as inline icon markup, or an empty string when nothing is bound
 - `IsGamepadUI()`: true on console and on PC in gamepad mode. It answers whether the game shows its gamepad screens, and IsConsoleUI answers what platform it is
@@ -658,6 +671,7 @@ end)
 - `AfterSceneShown(scene, fn, retries)`: runs `fn` once `scene` is shown, checking every 100 ms, 10 tries unless `retries` says otherwise
 - `SelectGamepadInventoryTab(text)`: picks the gamepad inventory tab with that text; false when there's none
 - `IsAddonActiveAndRunning(addonName)` / `IsLibraryAddonByName(am, addonName)`: add-on state queries
+- `IsAddOnRunningState(isEnabled, state)`: true when `GetAddOnInfo`'s enabled flag and state mean add-on runs; out of date counts as running
 
 </details>
 
@@ -675,7 +689,9 @@ end)
 
 - `HookErrorCapture(addonName, onCaptured)`: hooks Lua errors for one add-on
 - `RecordCapturedBug(bugList, text, maxTracked)`: records a captured error, capped
+- `ErrorKey(text)`: error text without its `<Locals>` block, so same error with different locals counts once
 - `FormatCapturedBugBlocks(title, bugs)` / `FormatCapturedBugsSection(bugLines, promptText, noneCapturedText, describeInsteadText)`: formats captured errors for a bug report
+- `BUG_REPORT_ERRORS_HEADER`: format string for captured errors heading, `title` then count
 
 </details>
 
@@ -685,6 +701,10 @@ end)
 - `FormatVersionParen(version)` / `FormatVersionBare(version)` / `FormatVersionHistory(history, currentVersion, sep)`: version-string formatting
 - `PickTickStep(span, steps, target)`: the first step in the list that leaves at most target ticks across span
 - `StripColors(text, fallback)`: strips color markup from a string
+- `NoteName(text)`: first six words of text without color codes, with "..." when longer
+- `DecodeEntities(text)`: turns `&#39;` and `&#x27;` style entities into UTF-8 characters
+- `NO_LIMIT_SIGN`: infinity sign (∞) shown where there is no limit
+- `UnescapeName(name)`: removes backslash game puts before apostrophes in character names
 - `ColorToHex(color)` / `Colorize(text, color)`: turns an `{r, g, b}` table into `RRGGBB`, or wraps text in that color
 - `PickDiskUnit(usageMB)` / `FormatSizeMB(sizeMB, decimals, subMegabyteUnit)` / `FormatDiskUsageMB(usageMB, short)` / `FormatDiskUsageRangeMB(usedMB, capacityMB)` / `FormatMemoryMB(sizeMB)`: disk/memory-size formatting
 - `FormatInstallDateLine(installedDate, todayStr)` / `GetTodayDateString()`: install-date formatting
@@ -736,6 +756,8 @@ end)
 - `CountKeptBinds(store)`: returns how many bindings `store` keeps and how many of them are bound now
 - `ForgetKeptBinds(store)`: empties `store` and returns how many it held; the keys stay bound until a reload
 - `WatchKeptBinds(owner, get_store)` / `UnwatchKeptBinds(owner)`: follows Controls: a kept key rebound there is stored with its new key, and one unbound there is forgotten
+- `RestoreKeptBinds(owner, get_store)`: binds every kept key again and returns how many; in combat it returns 0 and waits for combat to end
+- `AllowBindsPastLimit(owner, is_on, note)`: lets Bind Key dialog in Controls accept key past saved-bindings cap while `is_on()` is true, and shows `note()` there; returns false where keyboard UI isn't supported
 - PC keyboard bindings
 
 </details>
@@ -745,6 +767,7 @@ end)
 
 - `FitButtonText(button, opts)`: steps a button's font down until its text fits the button
 - `FitButtonRow(container, buttons, opts)`: shrinks a row of buttons to fit its container, keybind labels together, and refits when the container resizes
+- `FIT_FONTS` / `FIT_FONTS_GAMEPAD`: fonts fitting steps through, largest first, for keyboard and gamepad
 - `WrapText(label, text, width, opts)`: returns the text broken into lines that fit `width` at the label's font, the line count, and whether a single word is still too wide; lists break between items (at `", "`) before words; colour codes don't count toward the width
 - `FitLabelText(label, text, opts)`: sets a one-line label's text and steps its font down (`opts.font`, a `face|size|effect` string or a named font, down to `opts.minSize`, default 8) until it fits `opts.width` or the label's width; returns false when even the smallest size can't fit it
 - `MeasureWrappedText(measure, text, room, box)` / `GetWidestLine(measure, text)`: the width and height text takes in a measuring label, wrapping only past room, and the width of its widest line
@@ -775,6 +798,7 @@ end)
 
 - `GetFpsCap()` / `SetFpsCap(fps)`: the frame-rate cap (nil when uncapped). SetFpsCap takes FPS_CAP_MIN to FPS_CAP_MAX (10 to 1000), or nil / "uncapped" to remove the cap, and returns false, "range" or false, "console" when it can't (PC only)
 - `HoldGameSettings()` / `ReholdGameSettings(held)` / `ReleaseGameSettings(held)` / `GetHeldGameSettingNames(held)`: switches Limit Background FPS and Idle Power Reduction off for a measurement without saving the change, again after a reload, back afterwards, and names what was held (PC only)
+- `CanChangeGameSettings()`: true when `SetSetting` isn't private, so game settings can be changed; false on console
 - `CountRunningAddOns()`: { on, total, libs_on, libs_total }, counting enabled add-ons that are out of date as running
 
 </details>
@@ -800,6 +824,7 @@ end)
 - `GetRainbowColor(now)`: r, g, b moving through the colors, from a time in milliseconds
 - `PickMapMarkColor(name)`: the { r, g, b } for a color name, a random one for MAP_MARK_RANDOM or an unknown name, and nil for MAP_MARK_RAINBOW
 - `MapSpotDistance(first_x, first_z, second_x, second_z)` / `FindNearestMapSpot(spots)`: distance between two map spots, and the spot nearest the player, or the first spot when the player isn't on this map
+- `SetMapWaypoint(x, z)`: sets player waypoint at map spot `{ x, z }`, falling back to map ping when world spot is off; returns false only without `x` or `z`
 - `MAP_MARK_COLORS` / `MAP_MARK_COLOR_NAMES` / `MAP_MARK_RANDOM` / `MAP_MARK_RAINBOW`: the 9 colors, their names in menu order, and the two special color values
 
 </details>
