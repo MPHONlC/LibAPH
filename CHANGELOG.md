@@ -1,3 +1,8 @@
+### Version 2026.12.09.08.13 [ December 9th 2026 ]
+*   **Helpers:**
+    *   Changed the library version check to read the add-on list once, so add-ons start faster when many add-ons are installed.
+    *   Removed extra checks for the context menu and scene functions.
+
 ### Version 2026.12.09.01.04 [ December 9th 2026 ]
 *   **Scheduler:**
     *   Jobs take turns across frames, so one heavy step no longer holds up the jobs after it.
