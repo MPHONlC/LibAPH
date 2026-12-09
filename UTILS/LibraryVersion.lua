@@ -34,18 +34,34 @@ function LibAPH.GetLibraryDriftColor(installedVer, tableVer)
 	return "|c00FF00", "", ""
 end
 
+local NO_SLOTS = {}
+local addon_slots
+
+local function AddOnSlots(am)
+	if addon_slots then return addon_slots end
+	addon_slots = {}
+	for i = 1, am:GetNumAddOns() do
+		local name = am:GetAddOnInfo(i)
+		local slots = addon_slots[name]
+		if not slots then
+			slots = {}
+			addon_slots[name] = slots
+		end
+		slots[#slots + 1] = i
+	end
+	return addon_slots
+end
+
 function LibAPH.CheckLibraryVersion(addonName)
 	local am = GetAddOnManager()
 	local ver, enabled = 0, false
-	for i = 1, am:GetNumAddOns() do
-		local name, _, _, _, isEnabled, state = am:GetAddOnInfo(i)
-		if name == addonName then
-			local v = am:GetAddOnVersion(i)
-			if LibAPH.IsAddOnRunningState(isEnabled, state) then
-				ver = math.max(ver, v); enabled = true
-			elseif not enabled then
-				ver = math.max(ver, v)
-			end
+	for _, i in ipairs(AddOnSlots(am)[addonName] or NO_SLOTS) do
+		local _, _, _, _, isEnabled, state = am:GetAddOnInfo(i)
+		local v = am:GetAddOnVersion(i)
+		if LibAPH.IsAddOnRunningState(isEnabled, state) then
+			ver = math.max(ver, v); enabled = true
+		elseif not enabled then
+			ver = math.max(ver, v)
 		end
 	end
 	return ver, enabled

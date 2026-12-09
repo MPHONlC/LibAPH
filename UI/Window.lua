@@ -2242,11 +2242,11 @@ function LibAPH.CreateCogwheelButton(parent, name, onClicked, tooltipText)
 end
 
 function LibAPH.IsScrollableMenuAvailable()
-	return type(LibAPH.ShowContextMenu) == "function"
+	return true
 end
 
 function LibAPH.RefreshScrollableMenu()
-	if type(LibAPH.RefreshContextMenu) == "function" then LibAPH.RefreshContextMenu() end
+	LibAPH.RefreshContextMenu()
 end
 
 local arrow_button_count = 0
@@ -2344,5 +2344,5 @@ function LibAPH.ShowScrollableMenu(control, entries, opts)
 end
 
 function LibAPH.CloseScrollableMenu()
-	if type(LibAPH.CloseContextMenu) == "function" then LibAPH.CloseContextMenu() end
+	LibAPH.CloseContextMenu()
 end

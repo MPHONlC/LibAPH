@@ -1334,7 +1334,7 @@ function LibAPH.CreateSearchBar(opts)
 
 	function sb:MenuTakesKeys()
 		if not (self.flyout_open or self.scope_picker_open) then return false end
-		return type(LibAPH.IsContextMenuOpen) == "function" and LibAPH.IsContextMenuOpen() and true or false
+		return LibAPH.IsContextMenuOpen() and true or false
 	end
 
 	function sb:ShouldDismissOnFocusLost()

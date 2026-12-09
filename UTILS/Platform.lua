@@ -146,11 +146,8 @@ end
 
 function LibAPH.AfterSceneShown(scene, fn, retries)
 	local function Shown()
-		if type(SCENE_MANAGER.GetCurrentScene) ~= "function" then return SCENE_MANAGER:IsShowing(scene) end
 		local current = SCENE_MANAGER:GetCurrentScene()
-		if not current or type(current.GetName) ~= "function" or type(current.GetState) ~= "function" then
-			return SCENE_MANAGER:IsShowing(scene)
-		end
+		if not current then return SCENE_MANAGER:IsShowing(scene) end
 		return current:GetName() == scene and current:GetState() == SCENE_SHOWN
 	end
 
