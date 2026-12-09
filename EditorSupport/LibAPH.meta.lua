@@ -67,6 +67,10 @@ function LibAPH.OpenPastebin(win) end
 ---@param win any
 function LibAPH.ConfirmOpenPastebin(win) end
 
+---pastebin address those open
+---@type any
+LibAPH.PASTEBIN_URL = nil
+
 ---opens (or confirms opening) ESOUI bug list
 ---win steps aside in keyboard UI until the game's link confirm is answered
 ---@param win any
@@ -359,6 +363,10 @@ function LibAPH.NewQRCode(text, opts) end
 ---@param opts any
 function LibAPH.EncodeQRCode(text, opts) end
 
+---largest QR code version encoder builds (40)
+---@type any
+LibAPH.QR_CODE_MAX_VERSION = nil
+
 ---splits text into equal parts that fit, at line break where it can, never inside character
 ---@param text any
 ---@param maxBytes any
@@ -400,6 +408,22 @@ function LibAPH.ShowGamepadTextEntry(opts) end
 ---allowEmpty = true lets A accept empty text entry
 ---@param opts any
 function LibAPH.ShowGamepadPicker(opts) end
+
+---dialog names behind those three, for ZO_Dialogs_IsShowing or ZO_Dialogs_ReleaseDialog
+---@type any
+LibAPH.GAMEPAD_TEXT_ENTRY_DIALOG = nil
+
+---dialog names behind those three, for ZO_Dialogs_IsShowing or ZO_Dialogs_ReleaseDialog
+---@type any
+LibAPH.GAMEPAD_PICKER_DIALOG = nil
+
+---dialog names behind those three, for ZO_Dialogs_IsShowing or ZO_Dialogs_ReleaseDialog
+---@type any
+LibAPH.GAMEPAD_OPTIONS_DIALOG = nil
+
+---reads suggestion for open text entry again after its list changed
+---returns true when suggestion shows
+function LibAPH.RefreshGamepadTextGhost() end
 
 ---gamepad list of ticks and choices under headers. Rows take header, text, hint and either checkbox with checked() and onToggle(now), or callback(index)
 ---a tick flips in place and the list keeps its row. Takes opts.title, opts.rows, opts.selected and opts.onCancel
@@ -487,6 +511,9 @@ function LibAPH.GetContextMenuRowCount(level) end
 ---@param level any
 function LibAPH.GetContextMenuPlacement(level) end
 
+---text of tooltip shown beside open menu row, or nil
+function LibAPH.GetContextMenuTooltipText() end
+
 ---rebuilds the currently open menu in place
 function LibAPH.RefreshContextMenu() end
 
@@ -528,6 +555,13 @@ function LibAPH.ShowGroupedChoiceMenu(control, groups, opts) end
 ---@param build any
 function LibAPH.RegisterInventoryMenu(name, build) end
 
+---adds lines to item tooltips
+---keyboard(tooltip, bag, slot) and pad(tooltip, bag, slot) run for keyboard and gamepad tooltips, and registering same name again replaces both
+---@param name any
+---@param keyboard any
+---@param pad any
+function LibAPH.RegisterItemTooltipLine(name, keyboard, pad) end
+
 -- Search Bar & Key Hints
 
 ---a movable search bar that expands into a match palette, with a console route. opts.emptyHint(text, scope) returns a tooltip for a search that finds nothing. With a controller, Y in the search box opens Options: recent searches, opts.menuExtras, Active scope and a tick for every opts.scopeToggles scope, grouped like the keyboard menu
@@ -539,6 +573,11 @@ function LibAPH.CreateSearchBar(opts) end
 ---@param name any
 ---@param hints any
 function LibAPH.CreateKeyHints(parent, name, hints) end
+
+---game's icon path for key code, gamepad icon when gamepad is true, else keyboard or mouse icon
+---@param key any
+---@param gamepad any
+function LibAPH.GetKeyIconPath(key, gamepad) end
 
 ---a controller hint bar under a window (above it when there's no room), one line per hint so the button icons never overlap, drawn just above the add-on's own windows (opts.parent, the owner and any opts.above controls or functions) on their tier and layer, and hidden while opts.parent is hidden
 ---:Show(owner, parts) returns the room it takes below and above, :Hide(), :GetText(), :IsShown()
@@ -863,6 +902,10 @@ function LibAPH.ShowMissingLibraryWarning(opts) end
 ---@param opts any
 function LibAPH.CheckSelfVersion(store, currentVersion, opts) end
 
+---LibAPH's own version as YYYY.MM.DD.HH.mm string
+---@type any
+LibAPH.VERSION = nil
+
 ---compares known dependent add-ons' versions against a reference table
 ---@param knownVersions any
 ---@param warnedTable any
@@ -883,6 +926,18 @@ function LibAPH.CreateAddonBugReporter(opts) end
 ---the controls fill the report's Settings part
 ---@param opts any
 function LibAPH.CreatePanelBugReporter(opts) end
+
+---bug report text cap (50,000 characters), box title and pastebin hint, both localized
+---@type any
+LibAPH.BUG_REPORT_MAX_CHARS = nil
+
+---bug report text cap (50,000 characters), box title and pastebin hint, both localized
+---@type any
+LibAPH.BUG_REPORT_TITLE = nil
+
+---bug report text cap (50,000 characters), box title and pastebin hint, both localized
+---@type any
+LibAPH.PASTEBIN_MESSAGE = nil
 
 ---full-width red BUG REPORT button for LAM panel
 ---put it first
@@ -930,6 +985,11 @@ function LibAPH.BuildBugReportText(opts) end
 ---@param sections any
 ---@param enabled any
 function LibAPH.RenderBugReport(sections, enabled) end
+
+---every bug report section as { key, label, defaultOff }, in report order
+---keys are what sectionsOn takes
+---@type any
+LibAPH.BUG_REPORT_SECTIONS = nil
 
 ---the Memory Usage section (Lua and add-on pool memory, plus the add-on memory limit where the game has one)
 ---it starts off in the section dropdown unless the copy box gets sectionsOn = { memory = true }
@@ -998,10 +1058,35 @@ function LibAPH.ConsoleLinkControls(header) end
 ---@param header any
 function LibAPH.AppendConsoleLinks(controls, header) end
 
+---on console, moves LibAddonMenu-2.0 description notes or LibHarvensAddonSettings labels into tooltip of setting after them
+---notes with no setting after them become one label that holds them. Returns list unchanged on PC
+---@param controls any
+---@param title any
+function LibAPH.FoldConsoleNotes(controls, title) end
+
+---on console, moves LibAddonMenu-2.0 description notes or LibHarvensAddonSettings labels into tooltip of setting after them
+---notes with no setting after them become one label that holds them. Returns list unchanged on PC
+---@param lhas any
+---@param settings any
+---@param title any
+function LibAPH.FoldConsoleLabels(lhas, settings, title) end
+
 ---Links section and one button for each link in LAM panel header, as LibHarvensAddonSettings settings. (console only, empty elsewhere)
 ---@param lhas any
 ---@param header any
 function LibAPH.ConsoleLinkSettings(lhas, header) end
+
+---link keys those buttons read from header, in button order: website, feedback, translation, donation
+---@type any
+LibAPH.LINK_KINDS = nil
+
+---ESOUI bug report page
+---@type any
+LibAPH.ESOUI_BUG_REPORT_URL = nil
+
+---ESOUI bug list
+---@type any
+LibAPH.ESOUI_BUG_LIST_URL = nil
 
 -- Dependency Registration
 
@@ -1081,6 +1166,9 @@ function LibAPH.EnableRequiredDependencies(index, setEnabled, onEnabled) end
 ---@param onEnabled any
 function LibAPH.EnableAddonWithDependencies(index, setEnabled, onEnabled) end
 
+---returns { [name] = index } for every add-on in game's add-on list
+function LibAPH.BuildAddonIndexByName() end
+
 ---platform and storefront detection
 function LibAPH.GetPlatformString() end
 
@@ -1128,6 +1216,12 @@ function LibAPH.IsAddonActiveAndRunning(addonName) end
 ---@param am any
 ---@param addonName any
 function LibAPH.IsLibraryAddonByName(am, addonName) end
+
+---true when GetAddOnInfo's enabled flag and state mean add-on runs
+---out of date counts as running
+---@param isEnabled any
+---@param state any
+function LibAPH.IsAddOnRunningState(isEnabled, state) end
 
 -- Calls
 
@@ -1177,6 +1271,10 @@ function LibAPH.HookErrorCapture(addonName, onCaptured) end
 ---@param maxTracked any
 function LibAPH.RecordCapturedBug(bugList, text, maxTracked) end
 
+---error text without its <Locals> block, so same error with different locals counts once
+---@param text any
+function LibAPH.ErrorKey(text) end
+
 ---formats captured errors for a bug report
 ---@param title any
 ---@param bugs any
@@ -1188,6 +1286,10 @@ function LibAPH.FormatCapturedBugBlocks(title, bugs) end
 ---@param noneCapturedText any
 ---@param describeInsteadText any
 function LibAPH.FormatCapturedBugsSection(bugLines, promptText, noneCapturedText, describeInsteadText) end
+
+---format string for captured errors heading, title then count
+---@type any
+LibAPH.BUG_REPORT_ERRORS_HEADER = nil
 
 -- Format Helpers
 
@@ -1215,6 +1317,24 @@ function LibAPH.PickTickStep(span, steps, target) end
 ---@param text any
 ---@param fallback any
 function LibAPH.StripColors(text, fallback) end
+
+---first six words of text without color codes, with "..." when longer
+---@param text any
+function LibAPH.NoteName(text) end
+
+---turns &#39
+---and &#x27
+---style entities into UTF-8 characters
+---@param text any
+function LibAPH.DecodeEntities(text) end
+
+---infinity sign (∞) shown where there is no limit
+---@type any
+LibAPH.NO_LIMIT_SIGN = nil
+
+---removes backslash game puts before apostrophes in character names
+---@param name any
+function LibAPH.UnescapeName(name) end
 
 ---turns an {r, g, b} table into RRGGBB, or wraps text in that color
 ---@param color any
@@ -1374,6 +1494,19 @@ function LibAPH.WatchKeptBinds(owner, get_store) end
 ---@param owner any
 function LibAPH.UnwatchKeptBinds(owner) end
 
+---binds every kept key again and returns how many
+---in combat it returns 0 and waits for combat to end
+---@param owner any
+---@param get_store any
+function LibAPH.RestoreKeptBinds(owner, get_store) end
+
+---lets Bind Key dialog in Controls accept key past saved-bindings cap while is_on() is true, and shows note() there
+---returns false where keyboard UI isn't supported
+---@param owner any
+---@param is_on any
+---@param note any
+function LibAPH.AllowBindsPastLimit(owner, is_on, note) end
+
 -- Text Fitting
 
 ---steps a button's font down until its text fits the button
@@ -1386,6 +1519,14 @@ function LibAPH.FitButtonText(button, opts) end
 ---@param buttons any
 ---@param opts any
 function LibAPH.FitButtonRow(container, buttons, opts) end
+
+---fonts fitting steps through, largest first, for keyboard and gamepad
+---@type any
+LibAPH.FIT_FONTS = nil
+
+---fonts fitting steps through, largest first, for keyboard and gamepad
+---@type any
+LibAPH.FIT_FONTS_GAMEPAD = nil
 
 ---returns the text broken into lines that fit width at the label's font, the line count, and whether a single word is still too wide
 ---lists break between items (at ", ") before words
@@ -1484,6 +1625,10 @@ function LibAPH.ReleaseGameSettings(held) end
 ---@param held any
 function LibAPH.GetHeldGameSettingNames(held) end
 
+---true when SetSetting isn't private, so game settings can be changed
+---false on console
+function LibAPH.CanChangeGameSettings() end
+
 ---{ on, total, libs_on, libs_total }, counting enabled add-ons that are out of date as running
 function LibAPH.CountRunningAddOns() end
 
@@ -1557,6 +1702,28 @@ function LibAPH.MapSpotDistance(first_x, first_z, second_x, second_z) end
 ---distance between two map spots, and the spot nearest the player, or the first spot when the player isn't on this map
 ---@param spots any
 function LibAPH.FindNearestMapSpot(spots) end
+
+---sets player waypoint at map spot { x, z }, falling back to map ping when world spot is off
+---returns false only without x or z
+---@param x any
+---@param z any
+function LibAPH.SetMapWaypoint(x, z) end
+
+---the 9 colors, their names in menu order, and the two special color values
+---@type any
+LibAPH.MAP_MARK_COLORS = nil
+
+---the 9 colors, their names in menu order, and the two special color values
+---@type any
+LibAPH.MAP_MARK_COLOR_NAMES = nil
+
+---the 9 colors, their names in menu order, and the two special color values
+---@type any
+LibAPH.MAP_MARK_RANDOM = nil
+
+---the 9 colors, their names in menu order, and the two special color values
+---@type any
+LibAPH.MAP_MARK_RAINBOW = nil
 
 -- Fast Travel
 

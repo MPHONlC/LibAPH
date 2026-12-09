@@ -94,6 +94,13 @@
 				<Param name="tries_most" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.AllowBindsPastLimit" func="yes">
+			<Overload retVal="" descr="lets Bind Key dialog in Controls accept key past saved-bindings cap while is_on() is true, and shows note() there; returns false where keyboard UI isn't supported">
+				<Param name="owner" />
+				<Param name="is_on" />
+				<Param name="note" />
+			</Overload>
+		</KeyWord>
 		<KeyWord name="LibAPH.AppendConsoleLinks" func="yes">
 			<Overload retVal="" descr="adds those buttons to the end of a controls table and returns the table">
 				<Param name="controls" />
@@ -137,9 +144,17 @@
 				<Param name="toggleFn" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.BUG_REPORT_ERRORS_HEADER" />
+		<KeyWord name="LibAPH.BUG_REPORT_MAX_CHARS" />
+		<KeyWord name="LibAPH.BUG_REPORT_SECTIONS" />
+		<KeyWord name="LibAPH.BUG_REPORT_TITLE" />
 		<KeyWord name="LibAPH.BugReportButton" func="yes">
 			<Overload retVal="" descr="full-width red BUG REPORT button for LAM panel; put it first">
 				<Param name="reporter" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.BuildAddonIndexByName" func="yes">
+			<Overload retVal="" descr="returns { [name] = index } for every add-on in game's add-on list">
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.BuildBugReportSections" func="yes">
@@ -241,6 +256,10 @@
 				<Param name="key" />
 				<Param name="fn" />
 				<Param name="..." />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.CanChangeGameSettings" func="yes">
+			<Overload retVal="" descr="true when SetSetting isn't private, so game settings can be changed; false on console">
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.CaptureAddonEnabledState" func="yes">
@@ -581,6 +600,11 @@
 				<Param name="opts" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.DecodeEntities" func="yes">
+			<Overload retVal="" descr="turns &amp;#39; and &amp;#x27; style entities into UTF-8 characters">
+				<Param name="text" />
+			</Overload>
+		</KeyWord>
 		<KeyWord name="LibAPH.DeepCopy" func="yes">
 			<Overload retVal="" descr="copies a table and every table inside it">
 				<Param name="value" />
@@ -635,6 +659,13 @@
 				<Param name="opts" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.ErrorKey" func="yes">
+			<Overload retVal="" descr="error text without its &lt;Locals&gt; block, so same error with different locals counts once">
+				<Param name="text" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.ESOUI_BUG_LIST_URL" />
+		<KeyWord name="LibAPH.ESOUI_BUG_REPORT_URL" />
 		<KeyWord name="LibAPH.FindListIndex" func="yes">
 			<Overload retVal="" descr="finds an entry in a parametric list, and selects and flashes it">
 				<Param name="list" />
@@ -678,6 +709,8 @@
 				<Param name="skip_players" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.FIT_FONTS" />
+		<KeyWord name="LibAPH.FIT_FONTS_GAMEPAD" />
 		<KeyWord name="LibAPH.FitBugReportText" func="yes">
 			<Overload retVal="" descr="trims a report to fit the SavedVariables character limit">
 				<Param name="text" />
@@ -732,6 +765,19 @@
 		<KeyWord name="LibAPH.FlashSkillRow" func="yes">
 			<Overload retVal="" descr="the pieces for the keyboard Skills window">
 				<Param name="skill_data" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.FoldConsoleLabels" func="yes">
+			<Overload retVal="" descr="on console, moves LibAddonMenu-2.0 description notes or LibHarvensAddonSettings labels into tooltip of setting after them; notes with no setting after them become one label that holds them. Returns list unchanged on PC">
+				<Param name="lhas" />
+				<Param name="settings" />
+				<Param name="title" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.FoldConsoleNotes" func="yes">
+			<Overload retVal="" descr="on console, moves LibAddonMenu-2.0 description notes or LibHarvensAddonSettings labels into tooltip of setting after them; notes with no setting after them become one label that holds them. Returns list unchanged on PC">
+				<Param name="controls" />
+				<Param name="title" />
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.ForceControllerKeybindIcons" func="yes">
@@ -837,6 +883,9 @@
 				<Param name="version" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.GAMEPAD_OPTIONS_DIALOG" />
+		<KeyWord name="LibAPH.GAMEPAD_PICKER_DIALOG" />
+		<KeyWord name="LibAPH.GAMEPAD_TEXT_ENTRY_DIALOG" />
 		<KeyWord name="LibAPH.GamepadListPress" func="yes">
 			<Overload retVal="" descr="key handlers bound in UI/Bindings.xml for up, down, page_up and page_down. Return true only for trigger keys, so D-pad presses still reach the game's list">
 				<Param name="key" />
@@ -894,6 +943,10 @@
 		<KeyWord name="LibAPH.GetContextMenuRowCount" func="yes">
 			<Overload retVal="" descr="menu-state queries">
 				<Param name="level" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.GetContextMenuTooltipText" func="yes">
+			<Overload retVal="" descr="text of tooltip shown beside open menu row, or nil">
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.GetCrashReason" func="yes">
@@ -957,6 +1010,12 @@
 		<KeyWord name="LibAPH.GetKeybindMarkup" func="yes">
 			<Overload retVal="" descr="the bound key for an action as inline icon markup, or an empty string when nothing is bound">
 				<Param name="action" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.GetKeyIconPath" func="yes">
+			<Overload retVal="" descr="game's icon path for key code, gamepad icon when gamepad is true, else keyboard or mouse icon">
+				<Param name="key" />
+				<Param name="gamepad" />
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.GetLamSettingsPanels" func="yes">
@@ -1209,6 +1268,12 @@
 				<Param name="share" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.IsAddOnRunningState" func="yes">
+			<Overload retVal="" descr="true when GetAddOnInfo's enabled flag and state mean add-on runs; out of date counts as running">
+				<Param name="isEnabled" />
+				<Param name="state" />
+			</Overload>
+		</KeyWord>
 		<KeyWord name="LibAPH.IsCleanupRunning" func="yes">
 			<Overload retVal="" descr="state queries; the last returns Lua and add-on pool MB">
 			</Overload>
@@ -1322,12 +1387,17 @@
 				<Param name="controls" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.LINK_KINDS" />
 		<KeyWord name="LibAPH.MakeWindowResizable" func="yes">
 			<Overload retVal="" descr="adds corner-drag resizing to a window">
 				<Param name="control" />
 				<Param name="opts" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.MAP_MARK_COLOR_NAMES" />
+		<KeyWord name="LibAPH.MAP_MARK_COLORS" />
+		<KeyWord name="LibAPH.MAP_MARK_RAINBOW" />
+		<KeyWord name="LibAPH.MAP_MARK_RANDOM" />
 		<KeyWord name="LibAPH.MapSpotDistance" func="yes">
 			<Overload retVal="" descr="distance between two map spots, and the spot nearest the player, or the first spot when the player isn't on this map">
 				<Param name="first_x" />
@@ -1358,6 +1428,12 @@
 		<KeyWord name="LibAPH.NiceGraphStep" func="yes">
 			<Overload retVal="" descr="round axis steps, time-tick spacing for about target labels, and m:ss times">
 				<Param name="range" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.NO_LIMIT_SIGN" />
+		<KeyWord name="LibAPH.NoteName" func="yes">
+			<Overload retVal="" descr="first six words of text without color codes, with &quot;...&quot; when longer">
+				<Param name="text" />
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.OfferFastTravel" func="yes">
@@ -1402,6 +1478,8 @@
 				<Param name="scale" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.PASTEBIN_MESSAGE" />
+		<KeyWord name="LibAPH.PASTEBIN_URL" />
 		<KeyWord name="LibAPH.PersistSubmenuOpenState" func="yes">
 			<Overload retVal="" descr="remembers LAM2 submenu's open/closed state. (PC only)">
 				<Param name="savedTable" />
@@ -1452,6 +1530,7 @@
 				<Param name="opts" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.QR_CODE_MAX_VERSION" />
 		<KeyWord name="LibAPH.QRCodeCapacity" func="yes">
 			<Overload retVal="" descr="bytes that fit and modules per side">
 				<Param name="version" />
@@ -1482,6 +1561,10 @@
 		</KeyWord>
 		<KeyWord name="LibAPH.RefreshContextMenu" func="yes">
 			<Overload retVal="" descr="rebuilds the currently open menu in place">
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.RefreshGamepadTextGhost" func="yes">
+			<Overload retVal="" descr="reads suggestion for open text entry again after its list changed; returns true when suggestion shows">
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.RefreshScrollableMenu" func="yes">
@@ -1517,6 +1600,13 @@
 			<Overload retVal="" descr="adds entries to the game's right-click menu on inventory items; build(inventorySlot, add) runs while the game builds that menu, and add(text, callback) puts an entry in it through the game's own slot actions, so the menu is laid out once. Registering the same name again replaces its builder. (PC onl">
 				<Param name="name" />
 				<Param name="build" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.RegisterItemTooltipLine" func="yes">
+			<Overload retVal="" descr="adds lines to item tooltips; keyboard(tooltip, bag, slot) and pad(tooltip, bag, slot) run for keyboard and gamepad tooltips, and registering same name again replaces both">
+				<Param name="name" />
+				<Param name="keyboard" />
+				<Param name="pad" />
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.RegisterKeybindDefaults" func="yes">
@@ -1630,6 +1720,12 @@
 				<Param name="defaults" />
 				<Param name="excludeKeys" />
 				<Param name="postFn" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.RestoreKeptBinds" func="yes">
+			<Overload retVal="" descr="binds every kept key again and returns how many; in combat it returns 0 and waits for combat to end">
+				<Param name="owner" />
+				<Param name="get_store" />
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.RestoreSubmenuOpenState" func="yes">
@@ -1820,6 +1916,12 @@
 				<Param name="addon" />
 				<Param name="version" />
 				<Param name="api" />
+			</Overload>
+		</KeyWord>
+		<KeyWord name="LibAPH.SetMapWaypoint" func="yes">
+			<Overload retVal="" descr="sets player waypoint at map spot { x, z }, falling back to map ping when world spot is off; returns false only without x or z">
+				<Param name="x" />
+				<Param name="z" />
 			</Overload>
 		</KeyWord>
 		<KeyWord name="LibAPH.SetMemoryDisplay" func="yes">
@@ -2111,6 +2213,11 @@
 				<Param name="seed" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.UnescapeName" func="yes">
+			<Overload retVal="" descr="removes backslash game puts before apostrophes in character names">
+				<Param name="name" />
+			</Overload>
+		</KeyWord>
 		<KeyWord name="LibAPH.UnpackNumbers" func="yes">
 			<Overload retVal="" descr="packs a list of numbers (or false gaps) into short text, several times smaller than the list, split into chunks under the 2,000 character SavedVariables limit; scale sets the decimals kept (10 keeps one)">
 				<Param name="packed" />
@@ -2170,6 +2277,7 @@
 				<Param name="combo" />
 			</Overload>
 		</KeyWord>
+		<KeyWord name="LibAPH.VERSION" />
 		<KeyWord name="LibAPH.WaitUntil" func="yes">
 			<Overload retVal="" descr="calls fn as soon as ready returns true, checking every 100 ms">
 				<Param name="ready" />
