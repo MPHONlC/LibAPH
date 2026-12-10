@@ -1,0 +1,14 @@
+globals = {
+    "LibAPH",
+}
+
+compatible_addons = {
+    "LibAddonMenu2",
+}
+
+reviewed_id64 = {
+    "GUIDE/GuideTravel.lua:GetFriendCharacterInfo",
+    "GUIDE/GuideTravel.lua:GetGuildMemberCharacterInfo",
+    "UTILS/FastTravel.lua:GetFriendCharacterInfo",
+    "UTILS/FastTravel.lua:GetGuildMemberCharacterInfo",
+}

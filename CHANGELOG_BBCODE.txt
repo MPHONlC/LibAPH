@@ -1,0 +1,284 @@
+[b][COLOR="Orange"]Version 2026.12.09.08.13[/COLOR]: [COLOR="Gray"][i](12/09/2026)[/i][/COLOR][/b]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Helpers:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="#00FFFF"]Changed[/COLOR] the library version check to read the add-on list once, so add-ons start faster when many add-ons are installed.
+[*] [COLOR="#FF4500"]Removed[/COLOR] [COLOR="#FF4500"]extra checks[/COLOR] for the context menu and scene functions.
+[/LIST]
+
+[b][COLOR="Orange"]Version 2026.12.09.01.04[/COLOR]: [COLOR="Gray"][i](12/09/2026)[/i][/COLOR][/b]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Scheduler:[/COLOR][/b][/SIZE]
+[LIST]
+[*] Jobs take turns across frames, so one heavy step no longer holds up the jobs after it.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]adaptive = true[/COLOR]: the budget grows [COLOR="Orange"]1 ms[/COLOR] per smooth frame to [COLOR="Orange"]12 ms[/COLOR] [COLOR="Gray"][i](10 on [COLOR="#FF69B4"]console[/COLOR])[/i][/COLOR] and halves on a drop.
+[*] It resets when the last adaptive job ends; APH-Profiler uses it instead of setting the budget for every add-on.
+[*] An error in a job or its onDone, onError or onCancel reaches the game's error handler with its traceback.
+[*] The other jobs carry on next frame, and onError gets the error text.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ScheduleSequence[/COLOR] [COLOR="Gray"][i](step functions or ms waits, job:Then adds one)[/i][/COLOR], plus job:Delay, job:Pause, job:Resume and SchedulePairs.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]GetSchedulerStats[/COLOR], ForEachScheduledJob and job:GetStats: steps, time, longest step and frames per job.
+[*] GetSchedulerStats also says when 32 or more jobs wait at once.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ScheduleFor[/COLOR], ScheduleEach, ScheduleWhile and ScheduleSort: as many items per step as the budget allows.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]join[/COLOR], background and resumeAfterError options.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]StepCleanup able[/COLOR] to run without end when the game's own collection finished its cycles; every finished cycle counts now.
+[*] StepCleanup takes larger steps and reads the clock less often: half the calls for the same cleanup.
+[*] The [COLOR="#FF69B4"]console[/COLOR] add-on CPU allowance is read once a frame instead of after every step; [COLOR="#FF69B4"]PC[/COLOR] skips the check.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]settings panel[/COLOR] with an Adaptive toggle and a Background work per frame [COLOR="Gray"][i](ms)[/i][/COLOR] slider: 1 to [COLOR="Orange"]12 ms[/COLOR] [COLOR="Gray"][i](10 on [COLOR="#FF69B4"]console[/COLOR])[/i][/COLOR], 3 by default [COLOR="Gray"][i](2 on [COLOR="#FF69B4"]console[/COLOR])[/i][/COLOR].
+[*] Adaptive is on by default and greys the slider out; turned off, the slider's value is used every frame, ahead of SetSchedulerBudgetMs and adaptive growth.
+[*] Low add-on memory still drops the budget to [COLOR="Orange"]1 ms[/COLOR].
+[*] The panel has a [COLOR="Lime"]Bug Report[/COLOR] button and Reset to Defaults, and says once in chat when [COLOR="#FF69B4"]LibAddonMenu[/COLOR]-2.0 [COLOR="Gray"][i]([COLOR="#FF69B4"]PC[/COLOR])[/i][/COLOR] or [COLOR="#FF69B4"]LibHarvensAddonSettings[/COLOR] [COLOR="Gray"][i]([COLOR="#FF69B4"]console[/COLOR])[/i][/COLOR] is missing or too old.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Map and Travel:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]CreateMapMark and BuildMapMarkSettings[/COLOR]: a circle or rounded map mark in 9 colors, Random or Rainbow, that can pulse.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]FindNearestWayshrine[/COLOR], GetRecallBlock, OfferFastTravel, FindWayIntoZone, FindMapPins, GetMapIdForTile and zone helpers.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]FindQuestGivers[/COLOR], HasQuestGiverData and PickQuestGiverMap, reading [COLOR="#FF69B4"]LibQuestData[/COLOR] when installed.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]SetMapWaypoint[/COLOR]: a waypoint by world position the [COLOR="Lime"]compass[/COLOR] shows, or a map ping when the game refuses.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]GetMapIdForZone[/COLOR]: scans map ids when the game has none for a zone, such as The Scholarium.
+[*] FindMapPins can keep station pins only, skipping a merchant-list pin beside a matching icon.
+[*] RequestHouseJump closes the menu as the jump starts, so an open menu can't stop it.
+[*] FindWayIntoZone can skip friend, group and guild member ways.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Jumps and Highlights:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]FlashControl[/COLOR], FlashAndFollow, WhenSettled, WaitUntil, SelectInList and SelectWhenListed for arrival highlights.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ShowSkill[/COLOR], ShowSkillByAbility, FlashSkillRow, SelectGamepadSkillLine and AimChampionCursor.
+[*] AimChampionCursor waits for the zoom, centers on the star and gives up after [COLOR="Orange"]3 seconds[/COLOR].
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]SelectGamepadInventoryTab[/COLOR], and a retries value for AfterSceneShown.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]GetDataSource[/COLOR], FindScrollEntry, FindScrollControl, FlashScrollRow and SelectScrollRow for ZO_ScrollList rows.
+[*] SelectScrollRow can skip its flash.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Helpers:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]AskText[/COLOR], CreateCompassLine, SplitSavedText, JoinSavedText, DeepCopy and MeasureWrappedText.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]GetWidestLine[/COLOR], PickTickStep, CheckSettingsLibraries, WarnOnceAboutLibraries and ShowMissingLibraryWarning.
+[*] ShowDialogChained takes onShown, which runs once the dialog is on screen, on keyboard and controller.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]KeepChangedBinds[/COLOR], ApplyKeptBinds, CountKeptBinds, ForgetKeptBinds, WatchKeptBinds, UnwatchKeptBinds and GetSavedBindCounts.
+[*] Kept bindings live in the add-on's own save and stop counting toward the game's limit.
+[*] KeepChangedBinds rebinds a key out of combat when the game won't take it as a default while it's bound, and also returns how many wait for the next login.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]RestoreKeptBinds[/COLOR]: after login, binds kept keys the game dropped, waiting for combat to end.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]AllowBindsPastLimit[/COLOR]: the Bind button in Controls stays on past the game's saved key binding limit, with a note saying the add-on keeps it.
+[*] WatchKeptBinds can keep bindings made past the limit, and compares modifier keys in any order.
+[*] RegisterKeybindDefaults drops marks saved before its earlier fix once, so lost defaults such as APH-Search's Alt+S come back.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]CallUntilError[/COLOR], HasCallFailed, ClearCallFailure, CallEach and CallEachNextFrame.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]HashText[/COLOR]: a 32-character hash of a text.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]CanChangeGameSettings[/COLOR]: false where the game keeps its settings to itself, as on [COLOR="#FF69B4"]console[/COLOR].
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Gamepad:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]Add-On Settings[/COLOR] to the gamepad main menu on [COLOR="#FF69B4"]PC[/COLOR], listing every [COLOR="#FF69B4"]LibAddonMenu[/COLOR]-2.0 and [COLOR="#FF69B4"]LibHarvensAddonSettings[/COLOR] panel.
+[*] Add-On Settings handles ticks, lists, sliders, text boxes, buttons, icon and color pickers; custom rows stay keyboard-only.
+[*] Add-On Settings: Search all settings finds settings and panels across every panel and submenu.
+[*] Add-On Settings: Y resets a setting to its [COLOR="#FF69B4"]LibAddonMenu[/COLOR]-2.0 or [COLOR="#FF69B4"]LibHarvensAddonSettings[/COLOR] default.
+[*] Add-On Settings: multi-select dropdowns open a page with All, None and every choice, within the add-on's limit.
+[*] Add-On Settings: Recently changed lists the last ten settings you changed, kept per server for a week.
+[*] Add-On Settings: Reset all to defaults resets a panel after a confirm, running the add-on's own reset.
+[*] Add-On Settings leaves out settings marked keyboardOnly, such as key bindings, and counts them in the keyboard menu note.
+[*] Add-On Settings: sliders get a Type a number row and show the add-on's decimals, format and unit.
+[*] Add-On Settings: icon pickers show as a list of their icons.
+[*] Add-On Settings: dropdown choices show their tooltips and keep the add-on's sort order.
+[*] Add-On Settings: a setting's warning and reload-UI note show in its tooltip.
+[*] Add-On Settings: an add-on's notes show in the tooltip: the page's or section's notes on every setting under them, a note between settings on the one after it.
+[*] Add-On Settings: a note with no setting after it stays a row, named by its title or first words; headers line up with the rows.
+[*] Add-On Settings: About shows author, version and links; X opens a setting's help page.
+[*] Add-On Settings: links ask before opening and show the address, like the keyboard add-on menu.
+[*] Add-On Settings lists panels made before [COLOR="#FF69B4"]LibAPH[/COLOR] loaded. [COLOR="Gray"][i](without GetOptionsTable, after one keyboard visit)[/i][/COLOR]
+[*] Add-On Settings: gamepadPreview on a custom control draws a live example in the tooltip panel.
+[*] ShowGamepadTextEntry takes textType.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ShowGamepadOptions[/COLOR]: a gamepad list of ticks and choices under headers; ticks flip in place.
+[*] ShowGamepadTextEntry takes onOptions and optionsText for a Y button.
+[*] ShowGamepadTextEntry takes ghost and ghostText: a fitting completion shows greyed and holding RT fills it in.
+[*] In Add-On Settings, add-on panels, ShowGamepadOptions and ShowGamepadPicker the triggers jump 10 rows or to a header.
+[*] Held triggers and D-pad repeat there; a D-pad tap moves one row.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]AttachGamepadListKeys and DetachGamepadListKeys[/COLOR], for the same jumps in an add-on's own gamepad list.
+[*] The right stick scrolls long tooltips in Add-On Settings and [COLOR="#FF69B4"]LibAPH[/COLOR]'s gamepad dialogs, as in the game's own.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]IsGamepadUI[/COLOR], ByInputMode, GetBoldFontFace and GetMediumFontFace, for [COLOR="#FF69B4"]console[/COLOR] and [COLOR="#FF69B4"]PC[/COLOR] gamepad mode.
+[*] Menus use gamepad fonts and row heights on [COLOR="#FF69B4"]PC[/COLOR] in gamepad mode, checked on every open.
+[*] Status lines take opts.padFont and opts.padWidth, restyle after a switch and sit lower in [COLOR="#FF69B4"]PC[/COLOR] gamepad mode.
+[*] Graph labels, search bar ghost text and the memory display use gamepad fonts on [COLOR="#FF69B4"]PC[/COLOR] in gamepad mode.
+[*] In my APH add-ons' [COLOR="#FF69B4"]console[/COLOR] settings the triggers jump 10 rows or to a section.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]RegisterPadSettingsPanel[/COLOR], for those jumps in an add-on's [COLOR="#FF69B4"]console[/COLOR] panel; the Links helpers call it.
+[*] In Add-On Settings on [COLOR="#FF69B4"]PC[/COLOR], How it works shows on the first setting of its part only.
+[*] Window positions follow the game's HUD screens for the right-stick move and default spot, without watching every screen change.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]UiModeStore[/COLOR], UiModeValue, CreateUiModeLayout and WatchUiMode: keyboard and gamepad mode on [COLOR="#FF69B4"]PC[/COLOR] keep their own settings.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]IsPcGamepadUi[/COLOR].
+[*] The shared search bar keeps its own spot in keyboard and gamepad mode on [COLOR="#FF69B4"]PC[/COLOR].
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]RegisterLamOptions[/COLOR]: [COLOR="#FF69B4"]LibAddonMenu[/COLOR]-2.0 gets the list without gamepadOnly rows, Add-On Settings gets all.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]KeyboardControls and CloseGamepadSettings[/COLOR].
+[*] CreateGamepadResizer takes maxWidth, maxHeight and onStick, and a wait time in ToggleGamepadResize.
+[*] CreateWindowPosition takes a resizer: the left stick resizes while the right stick moves.
+[*] Status windows resize with the left stick.
+[*] ShowGamepadTextEntry takes allowEmpty: A accepts an empty box.
+[*] Scroll list windows work with a controller: the D-pad picks rows, A ticks or clicks, Y lists the window's buttons, B closes.
+[*] Scroll list rows with rename or delete buttons open them as a menu with a controller.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Settings Menu:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]Search all settings and Recently changed at the top[/COLOR] of the [COLOR="#FF69B4"]console[/COLOR] add-on list. [COLOR="Gray"][i]([COLOR="#FF69B4"]LibHarvensAddonSettings[/COLOR])[/i][/COLOR]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]Search all settings and Recently changed at the top[/COLOR] of the [COLOR="#FF69B4"]PC[/COLOR] add-on list. [COLOR="Gray"][i]([COLOR="#FF69B4"]LibAddonMenu[/COLOR]-2.0)[/i][/COLOR]
+[*] Results change settings in place; on [COLOR="#FF69B4"]PC[/COLOR] a click on a panel title opens that panel.
+[*] A panel that errors while it is read is left out of Search all settings.
+[*] The [COLOR="#FF69B4"]PC[/COLOR] add-on list's search box now finds Search all settings by any setting name.
+[*] Search all settings and Recently changed are cyan with an icon in the [COLOR="#FF69B4"]PC[/COLOR] and [COLOR="#FF69B4"]console[/COLOR] add-on lists and in Add-On Settings.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]noControlNeeded option[/COLOR], for a setting that works before its control is built.
+[*] A panel that errors while the search screen opens is left out, and the screen opens again without it.
+[*] Settings pages remember where you scrolled, once per session, kept per server.
+[*] That covers APH panels in the keyboard and [COLOR="#FF69B4"]console[/COLOR] menus and every panel in Add-On Settings.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]GetSettingsSpot and SetSettingsSpot[/COLOR].
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]choice lists[/COLOR] in the [COLOR="#FF6347"]settings panel[/COLOR] menu showing "nil" when nothing is picked; they show only their name now.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Tooltips:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]menu row tooltips[/COLOR] in a fixed-size box; they fit their text and only wrap at the widest size.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]plain text tooltips[/COLOR] on scroll list rows using the wide item card; they use the game's text tooltip now.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Search Bar:[/COLOR][/b][/SIZE]
+[LIST]
+[*] The shared search bar gets history keys, greyed completion, match highlighting and a syntax reminder.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]emptyHint option[/COLOR]: the add-on's own hint shows as a tooltip when a search finds nothing.
+[*] With a controller, Y in the search box opens Options: recent searches, the add-on's entries, Active scope and scope ticks.
+[*] The gamepad scope list is grouped like the keyboard menu, so Map opens its own list.
+[*] With a controller the search box shows greyed completion; hold RT to fill it in. [COLOR="Gray"][i](on [COLOR="#FF69B4"]console[/COLOR] once the keyboard closes)[/i][/COLOR]
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Helpers:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ColorToHex and Colorize[/COLOR], shared by APH-FPSGraph, APH-On Manager, ALC Benchmark and APH-ccessibility.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]TintSettings and TintConsoleSettings[/COLOR]: green section titles, cyan buttons, red for buttons that warn first.
+[*] Status windows take libaph_set_background_opacity: the background fades and the borders hide at 0.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Bug Reports:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]Memory Usage section[/COLOR]: [COLOR="Lime"]Lua and add-on pool memory[/COLOR] and any memory limit, off unless the add-on turns it on.
+[*] The Settings part shows slider values and dropdown choices, not only on/off settings.
+[*] Settings sections for APH-On Manager and ALC Benchmark, and Add-on Data for APH-On Manager.
+[*] Bug reports work on [COLOR="#FF69B4"]console[/COLOR] and in gamepad mode on [COLOR="#FF69B4"]PC[/COLOR], with button hints and stick and D-pad controls.
+[*] Y opens Options: sections, search, dismiss or wipe bugs, ESOUI bug report and links.
+[*] LB and RB jump between search matches.
+[*] [COLOR="#FF69B4"]Console[/COLOR] leaves out Select All and Pastebin.
+[*] Opening a game menu hides the bug report until you're back on the game screen.
+[*] [COLOR="#00FFFF"]/libaphbugreport[/COLOR] works on [COLOR="#FF69B4"]console[/COLOR] too now.
+[*] An error that repeats with different local values counts as one bug.
+[*] Bigger text on [COLOR="#FF69B4"]console[/COLOR] and in gamepad mode on [COLOR="#FF69B4"]PC[/COLOR]; resizing the window scales it.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] the [COLOR="#FF6347"]scroll bar not reaching the top or bottom[/COLOR] of a long report; the text box no longer scrolls on its own.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]CreatePanelBugReporter and BugReportButton[/COLOR]: a [COLOR="Lime"]Bug Report[/COLOR] button at the top of an add-on's settings.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ConsoleBugReportSetting[/COLOR]: the same button for [COLOR="#FF69B4"]LibHarvensAddonSettings[/COLOR] panels.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]SettingsLinesFromControls and OpenBugReport; the Settings part lists every setting[/COLOR] on the panel.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]QR Code button[/COLOR]: the report as a QR code to scan with a phone, in parts when it's long.
+[*] The code follows the sections you show, and redraws over a few frames when they change.
+[*] With a controller it's in Options; the D-pad or LB and RB turn the parts.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ShowQRCode[/COLOR], UpdateQRCode, HideQRCode, IsQRCodeShown, NewQRCode, EncodeQRCode and SplitQRCodeText.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]QRCodeCapacity and QRCodeSize; CreateCopyTextBox takes qrCode[/COLOR].
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Xbox Play Anywhere:[/COLOR][/b][/SIZE]
+[LIST]
+[*] Chat lines print the [COLOR="#FF69B4"]console[/COLOR] way.
+[*] The low add-on memory warning is caught.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Links:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]AppendConsoleLinks and ConsoleLinkControls[/COLOR]: link buttons at the end of [COLOR="#FF69B4"]console[/COLOR] settings, behind the game's confirm.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]FoldConsoleNotes[/COLOR], FoldConsoleLabels and NoteName: [COLOR="#FF69B4"]console[/COLOR] settings put notes in the tooltips of the settings they explain.
+[*] AppendConsoleLinks folds the panel's notes before adding the links.
+[*] Key hint bars can sit under a second window, for an attached graph below the main one.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]OpenURL[/COLOR].
+[*] StepActiveSearch steps the search matches of the bug report that has the controller.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]ConsoleLinkSettings[/COLOR]: Links buttons for [COLOR="#FF69B4"]LibHarvensAddonSettings[/COLOR] panels.
+[*] How it works folds into the first setting after it only.
+[*] On [COLOR="#FF69B4"]console[/COLOR] a note for a submenu becomes the tooltip of that part's title.
+[/LIST]
+
+[b][COLOR="Orange"]Version 2026.10.18.01.41[/COLOR]: [COLOR="Gray"][i](10/18/2026)[/i][/COLOR][/b]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Menus:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="#00FFFF"]Changed[/COLOR] where menus open: beside their window, on the side with the most room where the whole menu fits, so they stay on screen.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]submenus opening off screen[/COLOR]: they now open on the left when there is no room on the right.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]controller focus leaving the visible part[/COLOR] of a menu. Moving past the last or first visible row now scrolls the menu along.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Controller & Console:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] a [COLOR="Lime"]shared controller layer[/COLOR]: one add-on window has the buttons at a time, opening another takes them over, and closing it hands them back to the window used before. Buttons the window does not use go to the game, and dialogs always get theirs.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]controller button hints[/COLOR] that wrap without overlapping, follow the window while it is resized, and draw just above the add-on's own windows so window text never covers them.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]keys[/COLOR] in [COLOR="#FF69B4"]LibAPH[/COLOR]'s own layer firing while a dialog is on screen. They now give way, so text fields can always be selected and typed in.
+[*] [COLOR="#FF6347"]Fixed[/COLOR] the [COLOR="#FF6347"]hint text[/COLOR] in empty edit boxes on [COLOR="#FF69B4"]console[/COLOR], which now uses the [COLOR="#FF6347"]gamepad font[/COLOR].
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Status Line & Memory Display:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] a [COLOR="Lime"]one-line status text[/COLOR] for the top right of the screen or under another control such as the [COLOR="Lime"]compass[/COLOR], where lines from several add-ons stack instead of overlapping.
+[*] [COLOR="Lime"]Added[/COLOR] a [COLOR="Lime"]display[/COLOR] of [COLOR="Lime"]Lua and add-on pool memory[/COLOR] at the top right, on [COLOR="#FF69B4"]PC[/COLOR] and [COLOR="#FF69B4"]console[/COLOR].
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]Cyrillic and Japanese[/COLOR] text not showing in the [COLOR="#FF6347"]status window[/COLOR], which now uses the game's font faces.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Memory Cleanup:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] a [COLOR="Lime"]low-memory callback[/COLOR] on [COLOR="#FF69B4"]console[/COLOR], fired when the game warns that add-on memory is low, plus a check of how close the add-on memory is to its limit.
+[*] [COLOR="Lime"]Added[/COLOR] a [COLOR="Lime"]shared low-memory rescue[/COLOR] on [COLOR="#FF69B4"]console[/COLOR]: it cleans in small steps every frame until add-on memory is back under [COLOR="Orange"]65%[/COLOR] of the limit, adds a [COLOR="Lime"]Deep Clean[/COLOR] above [COLOR="Orange"]80%[/COLOR] when the steps fall behind, and keeps going in combat. Only the add-on that calls it starts it, and a second add-on joins the running one.
+[*] [COLOR="#1E90FF"]Updated[/COLOR] cleanup results to say why the cleanup ran [COLOR="Gray"][i](for example "lowmem" for the [COLOR="#FF69B4"]console[/COLOR]'s [COLOR="#1E90FF"]Low Add-On memory warning[/COLOR])[/i][/COLOR].
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Saved Data:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]packing[/COLOR] for [COLOR="Lime"]long number lists[/COLOR] in saved data, which makes them several times smaller.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]seals[/COLOR] for [COLOR="Lime"]finished results[/COLOR], so a number edited in the saved file shows as changed.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]crash copies[/COLOR], which keep [COLOR="Lime"]unfinished work[/COLOR] through a [COLOR="Lime"]crash or disconnect[/COLOR] and tell the add-on on the next load what cut it off.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Text & Graphs:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]text fitting[/COLOR]: [COLOR="Lime"]wrap text to fit[/COLOR], shrink one-line text until it fits, and keep text above [COLOR="Lime"]graph lines[/COLOR].
+[*] [COLOR="#00BFFF"]Improved[/COLOR] list rows and [COLOR="#00BFFF"]search results[/COLOR], which shrink their font instead of cutting off long names.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]graphs[/COLOR], drawn from [COLOR="Lime"]pooled pieces[/COLOR], with round axis steps and time ticks.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Game Settings & Travel:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]FPS cap[/COLOR] controls that read and set the cap and keep [COLOR="Lime"]Limit Background FPS[/COLOR] and [COLOR="Lime"]Idle Power Reduction[/COLOR] off while an add-on measures.
+[*] [COLOR="Lime"]Added[/COLOR] a [COLOR="Lime"]count[/COLOR] of running add-ons and libraries.
+[*] [COLOR="Lime"]Added[/COLOR] [COLOR="Lime"]house travel[/COLOR]: a list of [COLOR="Lime"]houses to travel to[/COLOR], and a jump with a callback when it fails.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Settings Menu:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="Lime"]Added[/COLOR] the [COLOR="Lime"]settings panel[/COLOR] as a menu [COLOR="Gray"][i](checkboxes, choices, typed numbers, buttons that ask first)[/i][/COLOR] for players without the settings libraries.
+[/LIST]
+
+[SIZE="2"][b][COLOR="RoyalBlue"]Technical Style & Logic:[/COLOR][/b][/SIZE]
+[LIST]
+[*] [COLOR="#00BFFF"]Improved[/COLOR] work spread over frames. It stops before the game's [COLOR="#00BFFF"]per-frame add-on CPU limit[/COLOR] on every platform that has one, and slows down while the add-on memory pool is nearly full.
+[*] [COLOR="Lime"]Added[/COLOR] a [COLOR="Lime"]time-left check[/COLOR] for long steps, so one large piece of work no longer runs past the limit.
+[/LIST]
+
+[b][COLOR="Orange"]Version 2026.10.07.17.24[/COLOR]: [COLOR="Gray"][i](10/07/2026)[/i][/COLOR][/b]
+
+[LIST]
+[*] Slash commands can be shown or hidden.
+[*] Other add-ons can run the Auto Lua Memory Cleaner cleanup methods, and Auto Lua Memory Cleaner shows those cleanups.
+[/LIST]
+
+[b][COLOR="Orange"]Version 2026.10.07.07.01[/COLOR]: [COLOR="Gray"][i](10/07/2026)[/i][/COLOR][/b]
+
+[LIST]
+[*] [COLOR="#FF6347"]Fixed[/COLOR] [COLOR="#FF6347"]shrinking button text falling back[/COLOR] to the default font at its smallest sizes; it now steps down through the game's own fonts.
+[*] Profiles can now be remembered per character.
+[*] Menu entries can show a tooltip beside the menu when you point at them.
+[*] Long lists of choices can be grouped into scrollable submenus, with the current choice marked.
+[/LIST]
+
+[b][COLOR="Orange"]Version 2026.10.06.07.36[/COLOR]: [COLOR="Gray"][i](10/06/2026)[/i][/COLOR][/b]
+
+[LIST]
+[*] Initial public release.
+[/LIST]

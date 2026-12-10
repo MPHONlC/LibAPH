@@ -1,0 +1,6 @@
+### Version 2026.12.09.08.13 <sub>*(12/09/2026)*</sub>
+
+#### Helpers
+* Changed the library version check to read the add-on list once, so add-ons start faster
+  when many add-ons are installed.
+* Removed extra checks for the context menu and scene functions.
