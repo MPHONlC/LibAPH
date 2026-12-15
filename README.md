@@ -36,6 +36,42 @@ Optionals for additional features:
 - **QR Codes** - shows any text as a QR code in its own window, in parts when it's long; bug report boxes get a QR Code button
 - **Activity Triggers** - a shared table of "is the player doing X" checks
 - **Scheduler** - spreads work across frames within a time budget, loops and sorting across frames, staged add-on init, with an Adaptive switch and a per-frame slider in LibAPH's settings
+  <details>
+  <summary>Compared with LibAsync</summary>
+
+  Frame time and FPS with no scheduler, with LibAsync and with LibAPH, capped at 60 FPS:
+
+  ![Capped at 60 FPS](https://i.postimg.cc/gcThV3JX/LIBAPH-SCHEDULER-SIMPLE-CAPPED.png)
+
+  The same comparison with no FPS cap:
+
+  ![Uncapped FPS](https://i.postimg.cc/63Q7RQxd/LIBAPH-SCHEDULER-SIMPLE-UNCAPPED.png)
+
+  - **Work per frame:** LibAsync 3.1.6 fills each frame up to a frame-rate target *(60, 30, 20 or 15 fps)*. LibAPH adds up to 3 ms *(2 ms on console)*, or up to 12 ms *(10 ms on console)* for a job started with `adaptive = true`.
+  - **While work runs:** LibAsync finishes sooner, but the frame rate drops while it works. LibAPH takes longer, but frames stay short and smooth.
+  - **Console add-on CPU limit:** both stop 5 ms short of it.
+
+  </details>
+  <details>
+  <summary>Multiple add-ons at once</summary>
+
+  Three add-ons with different workloads. Staggered starts: A at frame 1, B at frame 4, C at frame 7.
+
+  ![Three add-ons with staggered starts](https://i.postimg.cc/nhYMPmHX/LIBAPH-SCHEDULER-WORKLOAD-STAGGERED.png)
+
+  All three starting together at frames 1, 4 and 7.
+
+  ![Three add-ons with repeated starts](https://i.postimg.cc/BQFj2ykF/LIBAPH-SCHEDULER-WORKLOAD-REPEATING.png)
+
+  LibAPH keeps each named job inside the per-frame budget, so every frame stays short. LibAsync takes turns too, but fills each frame to its frame-rate target.
+
+  The same two cases as compact frame-time graphics:
+
+  ![Frame time graphic with staggered starts](https://i.postimg.cc/Y9j90yQ4/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-STAGGERED.png)
+
+  ![Frame time graphic with repeated starts](https://i.postimg.cc/N0sLq0FQ/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-REPEATING.png)
+
+  </details>
 - **Memory Cleanup** - the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
 - **Saved Records** - packs long number lists for SavedVariables, rounds results and seals them so edits show
 - **Build Hashes** - `/libaphhash` shows the release build hash of every add-on that reports one, and the SHA-256 of each of its files
@@ -77,6 +113,8 @@ local status = LibAPH.CreateStatusWindow({ name = "MyAddonUI", title = "My Addon
 LibAPH.RegisterAddonDependencies("MyAddon", { "LibAPH" }, { "LibAddonMenu-2.0" })
 LibAPH.Schedule("MyAddon_Cleanup", function() --[[ heavy work, one chunk per frame ]] end)
 ```
+
+Editor support: the folder (~/LibAPH/EditorSupport) is for authors using any coding editor (Notepad++, VS Code, IntelliJ, Neovim, Sublime Text, etc.): it gives autocomplete, hover help and parameter hints for LibAPH's functions while you write your own add-on.
 
 > [!WARNING]
 > **Console Testing Notes:** This addon was developed and tested on **PC / Steam Deck** *(using Force Console Flow for console testing)*.
