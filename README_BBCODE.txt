@@ -29,6 +29,31 @@ Optionals for additional features:
 [*] [b]QR Codes[/b] - shows any text as a QR code in its own window, in parts when it's long; bug report boxes get a QR Code button
 [*] [b]Activity Triggers[/b] - a shared table of "is the player doing X" checks
 [*] [b]Scheduler[/b] - spreads work across frames within a time budget, loops and sorting across frames, staged add-on init, with an Adaptive switch and a per-frame slider in LibAPH's settings
+[spoiler]
+[b]Compared with LibAsync[/b]
+Capped at 60 FPS:
+[IMG]https://i.postimg.cc/gcThV3JX/LIBAPH-SCHEDULER-SIMPLE-CAPPED.png[/IMG]
+
+The same comparison with no FPS cap:
+[IMG]https://i.postimg.cc/63Q7RQxd/LIBAPH-SCHEDULER-SIMPLE-UNCAPPED.png[/IMG]
+[LIST]
+[*] [b]Work per frame:[/b] LibAsync 3.1.6 fills each frame up to a frame-rate target [COLOR="Gray"][i](60, 30, 20 or 15 fps)[/i][/COLOR]. LibAPH adds up to 3 ms [COLOR="Gray"][i](2 ms on console)[/i][/COLOR], or up to 12 ms [COLOR="Gray"][i](10 ms on console)[/i][/COLOR] for a job started with [color=#00FFFF]adaptive = true[/color].
+[*] [b]While work runs:[/b] LibAsync finishes sooner, but the frame rate drops while it works. LibAPH takes longer, but frames stay short and smooth.
+[*] [b]Console add-on CPU limit:[/b] both stop 5 ms short of it.
+[/LIST]
+[/spoiler]
+[spoiler]
+[b]Multiple add-ons at once[/b]
+Three add-ons with different workloads. Staggered starts: A at frame 1, B at frame 4, C at frame 7.
+[IMG]https://i.postimg.cc/nhYMPmHX/LIBAPH-SCHEDULER-WORKLOAD-STAGGERED.png[/IMG]
+All three starting together at frames 1, 4 and 7.
+[IMG]https://i.postimg.cc/BQFj2ykF/LIBAPH-SCHEDULER-WORKLOAD-REPEATING.png[/IMG]
+LibAPH keeps each named job inside the per-frame budget, so every frame stays short. LibAsync takes turns too, but fills each frame to its frame-rate target.
+
+The same two cases as compact frame-time graphics:
+[IMG]https://i.postimg.cc/Y9j90yQ4/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-STAGGERED.png[/IMG]
+[IMG]https://i.postimg.cc/N0sLq0FQ/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-REPEATING.png[/IMG]
+[/spoiler]
 [*] [b]Memory Cleanup[/b] - the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
 [*] [b]Saved Records[/b] - packs long number lists for SavedVariables, rounds results and seals them so edits show
 [*] [b]Build Hashes[/b] - /libaphhash shows the release build hash of every add-on that reports one, and the SHA-256 of each of its files
@@ -65,6 +90,8 @@ LibAPH's functions hang off the single global [color=#00FFFF]LibAPH[/color] tabl
 [code]local status = LibAPH.CreateStatusWindow({ name = "MyAddonUI", title = "My Addon" })
 LibAPH.RegisterAddonDependencies("MyAddon", { "LibAPH" }, { "LibAddonMenu-2.0" })
 LibAPH.Schedule("MyAddon_Cleanup", function() --[[ heavy work, one chunk per frame ]] end)[/code]
+
+Editor support: the folder (~/LibAPH/EditorSupport) is for authors using any coding editor (Notepad++, VS Code, IntelliJ, Neovim, Sublime Text, etc.): it gives autocomplete, hover help and parameter hints for LibAPH's functions while you write your own add-on.
 
 [center]
 
