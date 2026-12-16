@@ -104,7 +104,7 @@ Optionals for additional features:
   end
   ```
 
-  With Adaptive on, the budget grows one ms per smooth frame up to 12 ms (10 on console) and halves after a hitch. The player's Background work per frame setting overrides it when Adaptive is off. Frames stay around 10 ms in the graphics — roughly 7 ms of game work plus a ~3 ms add-on slice — and `~` marks that the slice varies.
+  With Adaptive on, the budget grows one ms per smooth frame up to 12 ms (10 on console) and halves after a hitch. The player's Background work per frame setting overrides it when Adaptive is off. Frames stay around 10 ms in the graphics: roughly 7 ms of game work plus a ~3 ms add-on slice. The `~` marks that the slice varies.
 
   LibAsync fills each frame up to a frame-rate target instead. `spendTime` comes from the measured frame rate and the `/async stall <fps>` setting:
 
@@ -119,7 +119,7 @@ Optionals for additional features:
   end
   ```
 
-  So it uses more of each frame — the 21.5 ms working frames in the graphics — and the frame rate dips while work runs. After an overrun it raises `nextFrameReduce`, which lowers the next frame's budget; it does not push the leftover work forward.
+  So it uses more of each frame (the 21.5 ms working frames in the graphics), and the frame rate dips while work runs. After an overrun it raises `nextFrameReduce`, which lowers the next frame's budget; it does not push the leftover work forward.
 
   Normal coding has no scheduler: each add-on does all its work at once, so the frame lasts as long as the whole job (79 ms in the repeated example) and then returns to normal.
 
@@ -127,9 +127,9 @@ Optionals for additional features:
 
   The FPS figures are `1000 / frame time`: a 10 ms frame is ~100 FPS, 21.5 ms is ~46 FPS, 37 ms is ~27 FPS, and 79 ms is ~13 FPS. A 60 Hz cap shows at most 60 FPS regardless of extra frames the PC renders. On console the game's per-frame add-on CPU limit is 1000 ms, used as the ruler in the uncapped graphics.
 
-  LibAPH is the better fit when your frame budget is already tight — older hardware, a 30–60 FPS display, or a capped frame rate. Its budget is a fixed millisecond slice (3 ms on PC, 2 ms on console; up to 12/10 ms with Adaptive), so add-on work uses only a few ms of a frame and your frame time stays close to what the game would do with no add-on work.
+  LibAPH's budget is a fixed millisecond slice (3 ms on PC, 2 ms on console; up to 12/10 ms with Adaptive), so add-on work uses only a few ms of a frame and your frame time stays close to what the game would do with no add-on work.
 
-  LibAsync is doing exactly what it is designed to do, but its figures are not fixed: it fills each frame up to a target derived from your measured FPS and the `/async stall` setting. How long its working frames last — and how far the frame rate dips while it works — depends on your hardware, graphics settings and any FPS cap. The millisecond and FPS numbers here come from one example setup; treat them as illustrations, not guarantees.
+  LibAsync is doing exactly what it is designed to do, but its figures are not fixed: it fills each frame up to a target derived from your measured FPS and the `/async stall` setting. How long its working frames last — and how far the frame rate dips while it works — depends on your hardware, graphics settings and any FPS cap.
 
   <details>
   <summary>Remarks</summary>
@@ -869,7 +869,6 @@ end)
 - `WatchKeptBinds(owner, get_store)` / `UnwatchKeptBinds(owner)`: follows Controls: a kept key rebound there is stored with its new key, and one unbound there is forgotten
 - `RestoreKeptBinds(owner, get_store)`: binds every kept key again and returns how many; in combat it returns 0 and waits for combat to end
 - `AllowBindsPastLimit(owner, is_on, note)`: lets Bind Key dialog in Controls accept key past saved-bindings cap while `is_on()` is true, and shows `note()` there; returns false where keyboard UI isn't supported
-- PC keyboard bindings
 
 </details>
 
@@ -889,7 +888,11 @@ end)
 <details>
 <summary><b>Status Line</b> (<code>UI/StatusLine.lua</code>)</summary>
 
-- `SettingsMenuEntries(controls, opts)`: turns LibAddonMenu-2.0 options table into context menu entries, so the same settings can sit in an add-on's own menu: checkboxes stay checkboxes, dropdowns open their choices with the current one green, multi-select dropdowns give `pick_many` entries with `options()`, `selectAll()` and `clearAll()`, sliders ask for a number (`opts.askText(spec)`, `opts.rangeText`) snapped to their step and range, buttons run, dangerous ones through `opts.confirm(id, title, body, onConfirm)`, submenus nest, greyed-out controls stay greyed out, color pickers open through `opts.pickColor(control, title)`, each entry carries its plain `name`, a setting with a default and a setter gets `reset()`, which returns true when it needs a reload, a control's `warning` and a reload note join its tooltip, `helpUrl` comes back as `help`, dropdown choices keep their `choicesTooltips` and follow `sort`, sliders show `decimals`, `opts.icons` turns icon pickers into a list of their icons, and descriptions are left out
+- `SettingsMenuEntries(controls, opts)`: turns a LibAddonMenu-2.0 options table into context-menu entries so the same settings can sit in an add-on's own menu.
+  - Checkboxes stay checkboxes; dropdowns open their choices with the current one green; multi-select dropdowns give `pick_many` entries with `options()`, `selectAll()` and `clearAll()`.
+  - Sliders ask for a number (`opts.askText(spec)`, `opts.rangeText`) snapped to their step and range, and show `decimals`; buttons run, dangerous ones through `opts.confirm(id, title, body, onConfirm)`.
+  - Submenus nest; greyed-out controls stay greyed out; color pickers open through `opts.pickColor(control, title)`; `opts.icons` turns icon pickers into a list of their icons.
+  - Each entry carries its plain `name`; a setting with a default and a setter gets `reset()` (returns true when it needs a reload); a control's `warning` and a reload note join its tooltip; `helpUrl` comes back as `help`; dropdown choices keep `choicesTooltips` and follow `sort`; descriptions are left out.
 - `CreateStatusLine(name, opts)`: a one-line text overlay at the top right of the screen (lower in gamepad mode, clear of the game's memory display); `line:Set(text)`, `line:Hide()`, `line:GetText()` (nil while hidden); `opts.font`, `opts.width`, `opts.padFont`, `opts.padWidth`, `opts.align`, `opts.offsetX` / `opts.offsetY`, `opts.consoleOffsetX` / `opts.consoleOffsetY`, `opts.point`, and `opts.relativeTo` (a control or its global name) with `opts.relativePoint` to place it under another control, such as `ZO_CompassFrame`; `opts.stack` (a group name, such as `"compass"`) with `opts.order` stacks lines from several add-ons one under another in that order instead of overlapping, and a hidden one gives its place to the next
 - `CreateCompassLine(name, order)`: a centered status line under the compass, stacked by order
 - `SetTextIfChanged(label, text)`: sets a label's text only when it differs from what this function last set, so text redrawn every frame or second makes no work when nothing changed
@@ -1214,9 +1217,6 @@ Only clear data you can rebuild later, such as lookup tables, search indexes or 
 - `TintConsoleSettings(lhas, settings, sections)`: same colours for LibHarvensAddonSettings settings: sections green, or `sections[label]`; buttons red when they carry a tooltip (warn-first buttons keep their warning there), cyan otherwise
 
 </details>
-
-> [!WARNING]
-> **Console Testing Notes:** This addon was developed and tested on **PC / Steam Deck** *(using Force Console Flow for console testing)*.
 
 ## License
 
