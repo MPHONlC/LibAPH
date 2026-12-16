@@ -131,6 +131,17 @@ Optionals for additional features:
 
   LibAsync is doing exactly what it is designed to do, but its figures are not fixed: it fills each frame up to a target derived from your measured FPS and the `/async stall` setting. How long its working frames last — and how far the frame rate dips while it works — depends on your hardware, graphics settings and any FPS cap. The millisecond and FPS numbers here come from one example setup; treat them as illustrations, not guarantees.
 
+  <details>
+  <summary>Remarks</summary>
+
+  - Using LibAsync increases the total time the work takes in exchange for a better frame rate. LibAPH takes the opposite trade: it keeps each frame short, so the same work finishes later but the frame rate stays steadier.
+  - Lua code can cause hiccups and micro-freezes, and that has nothing to do with network lag. It happens when a single chunk is too large to split, such as a heavy string operation or a burst of server requests. Spread that kind of work over frames.
+  - A long frame in the graphics is Lua time inside that frame, not lag. Red marks the part that runs past the frame budget; blue "Budget cut" is the following frame's smaller allowance after an overrun, not leftover work handed forward.
+  - Neither scheduler can split one indivisible call. If a single step itself takes 20 ms, it still takes 20 ms inside a 3 ms budget. Break large operations into smaller steps before scheduling them.
+  - The numbers in these graphics come from one example setup. Your hardware, graphics settings and any FPS cap change the result, so treat them as illustrations rather than measurements.
+  - If your frame budget is already tight — older hardware, a 30–60 FPS display or a capped frame rate — LibAPH's fixed millisecond slice is the safer fit. LibAsync's target follows measured FPS, so its frame lengths and FPS figures vary with the machine.
+
+  </details>
   </details>
 - **Memory Cleanup** - the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
 - **Saved Records** - packs long number lists for SavedVariables, rounds results and seals them so edits show
