@@ -97,9 +97,9 @@ Normal coding has no scheduler: each add-on does all its work at once, so the fr
 The compact graphics use three shades: violet = Lua work inside the frame budget, red = work that goes over the budget in that frame, blue = the reduced allowance on the following frame. Capped graphics use 16.6 ms (one 60 FPS frame) as a full box; uncapped ones use the console's 1000 ms add-on CPU limit as the ruler.
 
 The FPS figures are [color=#00FFFF]1000 / frame time[/color]: a 10 ms frame is ~100 FPS, 21.5 ms is ~46 FPS, 37 ms is ~27 FPS, and 79 ms is ~13 FPS. A 60 Hz cap shows at most 60 FPS regardless of extra frames the PC renders. On console the game's per-frame add-on CPU limit is 1000 ms, used as the ruler in the uncapped graphics.
-LibAPH is the better fit when your frame budget is already tight - older hardware, a 30-60 FPS display, or a capped frame rate. Its budget is a fixed millisecond slice (3 ms on PC, 2 ms on console; up to 12/10 ms with Adaptive), so add-on work uses only a few ms of a frame and your frame time stays close to what the game would do with no add-on work.
+LibAPH's budget is a fixed millisecond slice (3 ms on PC, 2 ms on console; up to 12/10 ms with Adaptive), so add-on work uses only a few ms of a frame and your frame time stays close to what the game would do with no add-on work.
 
-LibAsync is doing exactly what it is designed to do, but its figures are not fixed: it fills each frame up to a target derived from your measured FPS and the [color=#00FFFF]/async stall[/color] setting. How long its working frames last - and how far the frame rate dips while it works - depends on your hardware, graphics settings and any FPS cap. The millisecond and FPS numbers here come from one example setup; treat them as illustrations, not guarantees.
+LibAsync is doing exactly what it is designed to do, but its figures are not fixed: it fills each frame up to a target derived from your measured FPS and the [color=#00FFFF]/async stall[/color] setting. How long its working frames last - and how far the frame rate dips while it works - depends on your hardware, graphics settings and any FPS cap.
 
 [spoiler]
 [b]Remarks[/b]
