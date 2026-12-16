@@ -41,11 +41,11 @@ Optionals for additional features:
 
   Frame time and FPS with no scheduler, with LibAsync and with LibAPH, capped at 60 FPS:
 
-  ![Capped at 60 FPS](https://i.postimg.cc/gcThV3JX/LIBAPH-SCHEDULER-SIMPLE-CAPPED.png)
+  ![Capped at 60 FPS](https://i.postimg.cc/x1cBW1dM/LIBAPH-SCHEDULER-SIMPLE-CAPPED.png)
 
   The same comparison with no FPS cap:
 
-  ![Uncapped FPS](https://i.postimg.cc/63Q7RQxd/LIBAPH-SCHEDULER-SIMPLE-UNCAPPED.png)
+  ![Uncapped FPS](https://i.postimg.cc/zfh6G2Km/LIBAPH-SCHEDULER-SIMPLE-UNCAPPED.png)
 
   - **Work per frame:** LibAsync 3.1.6 fills each frame up to a frame-rate target *(60, 30, 20 or 15 fps)*. LibAPH adds up to 3 ms *(2 ms on console)*, or up to 12 ms *(10 ms on console)* for a job started with `adaptive = true`.
   - **While work runs:** LibAsync finishes sooner, but the frame rate drops while it works. LibAPH takes longer, but frames stay short and smooth.
@@ -57,19 +57,79 @@ Optionals for additional features:
 
   Three add-ons with different workloads. Staggered starts: A at frame 1, B at frame 4, C at frame 7.
 
-  ![Three add-ons with staggered starts](https://i.postimg.cc/nhYMPmHX/LIBAPH-SCHEDULER-WORKLOAD-STAGGERED.png)
+  ![Three add-ons with staggered starts](https://i.postimg.cc/J4hFkzZK/LIBAPH-SCHEDULER-WORKLOAD-STAGGERED.png)
+
+  The same staggered case with no FPS cap:
+
+  ![Staggered starts, uncapped](https://i.postimg.cc/cLg5FkDZ/LIBAPH-SCHEDULER-WORKLOAD-STAGGERED-UNCAPPED.png)
 
   All three starting together at frames 1, 4 and 7.
 
-  ![Three add-ons with repeated starts](https://i.postimg.cc/BQFj2ykF/LIBAPH-SCHEDULER-WORKLOAD-REPEATING.png)
+  ![Three add-ons with repeated starts](https://i.postimg.cc/Pxz7mLSR/LIBAPH-SCHEDULER-WORKLOAD-REPEATING.png)
+
+  The same repeated case with no FPS cap:
+
+  ![Repeated starts, uncapped](https://i.postimg.cc/Y2RV0WGw/LIBAPH-SCHEDULER-WORKLOAD-REPEATING-UNCAPPED.png)
 
   LibAPH keeps each named job inside the per-frame budget, so every frame stays short. LibAsync takes turns too, but fills each frame to its frame-rate target.
 
   The same two cases as compact frame-time graphics:
 
-  ![Frame time graphic with staggered starts](https://i.postimg.cc/Y9j90yQ4/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-STAGGERED.png)
+  ![Frame time graphic with staggered starts](https://i.postimg.cc/Bt9bKVbd/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-STAGGERED.jpg)
 
-  ![Frame time graphic with repeated starts](https://i.postimg.cc/N0sLq0FQ/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-REPEATING.png)
+  ![Frame time graphic with staggered starts, uncapped](https://i.postimg.cc/Zq7rdJSc/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-STAGGERED-UNCAPPED.jpg)
+
+  ![Frame time graphic with repeated starts](https://i.postimg.cc/hPkTL2Nv/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-REPEATING.jpg)
+
+  ![Frame time graphic with repeated starts, uncapped](https://i.postimg.cc/nhf9jCQn/LIBAPH-SCHEDULER-ESOUI-FRAME-TIME-REPEATING-UNCAPPED.jpg)
+
+  </details>
+  <details>
+  <summary>How the two schedulers work</summary>
+
+  Both schedulers step every pending job in the same frame. LibAPH rotates a cursor through its job list; LibAsync calls `next(jobs, name)`. That is why the frames above show `A`, then `A B`, then `B C` when add-ons overlap.
+
+  LibAPH keeps frames short with a small per-frame budget — 3 ms on PC, 2 ms on console — and stops once that budget is spent:
+
+  ```lua
+  local budget = LibAPH.GetSchedulerBudgetMs()
+  local start = NowMs()
+  while pass <= 2 and not spent_all do
+      local job = jobs[cursor]
+      if job and not job.paused then
+          now = RunStep(job, now)
+          cursor = cursor + 1
+          if now - start >= budget then spent_all = true end
+      end
+  end
+  ```
+
+  With Adaptive on, the budget grows one ms per smooth frame up to 12 ms (10 on console) and halves after a hitch. The player's Background work per frame setting overrides it when Adaptive is off. Frames stay around 10 ms in the graphics — roughly 7 ms of game work plus a ~3 ms add-on slice — and `~` marks that the slice varies.
+
+  LibAsync fills each frame up to a frame-rate target instead. `spendTime` comes from the measured frame rate and the `/async stall <fps>` setting:
+
+  ```lua
+  local frameTimeTarget = VSYNC_FRAME_TIME_MS  -- 0.01667 s at 60 fps
+  frameTimeTarget = min(1 / ASYNC_STALL_THRESHOLD, frameTimeTarget)
+  spendTime = spendTime * 0.8 + frameTimeTarget * 0.2
+  local spendTime = min(spendTime - nextFrameReduce, GetConsoleRemainingBudgetSeconds())
+  while (now - start) <= spendTime do
+      name, job = next(jobs, name)
+      if job then DoJob(job) end
+  end
+  ```
+
+  So it uses more of each frame — the 21.5 ms working frames in the graphics — and the frame rate dips while work runs. After an overrun it raises `nextFrameReduce`, which lowers the next frame's budget; it does not push the leftover work forward.
+
+  Normal coding has no scheduler: each add-on does all its work at once, so the frame lasts as long as the whole job (79 ms in the repeated example) and then returns to normal.
+
+  The compact graphics use three shades: violet = Lua work inside the frame budget, red = work that goes over the budget in that frame, blue = the reduced allowance on the following frame. Capped graphics use 16.6 ms (one 60 FPS frame) as a full box; uncapped ones use the console's 1000 ms add-on CPU limit as the ruler.
+
+  The FPS figures are `1000 / frame time`: a 10 ms frame is ~100 FPS, 21.5 ms is ~46 FPS, 37 ms is ~27 FPS, and 79 ms is ~13 FPS. A 60 Hz cap shows at most 60 FPS regardless of extra frames the PC renders. On console the game's per-frame add-on CPU limit is 1000 ms, used as the ruler in the uncapped graphics.
+
+  LibAPH is the better fit when your frame budget is already tight — older hardware, a 30–60 FPS display, or a capped frame rate. Its budget is a fixed millisecond slice (3 ms on PC, 2 ms on console; up to 12/10 ms with Adaptive), so add-on work uses only a few ms of a frame and your frame time stays close to what the game would do with no add-on work.
+
+  LibAsync is doing exactly what it is designed to do, but its figures are not fixed: it fills each frame up to a target derived from your measured FPS and the `/async stall` setting. How long its working frames last — and how far the frame rate dips while it works — depends on your hardware, graphics settings and any FPS cap. The millisecond and FPS numbers here come from one example setup; treat them as illustrations, not guarantees.
 
   </details>
 - **Memory Cleanup** - the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
