@@ -14,6 +14,7 @@ Optionals for additional features:
 ## Features
 
 - Window & Theme: resizable status/scroll-list windows with a shared flat theme
+- Add-On Settings in Gamepad Mode: LibAddonMenu-2.0 and LibHarvensAddonSettings pages open from the main menu's Add-On Settings entry on PC in gamepad mode, the same way they do on console
 - Search All Settings & Recently Changed: two entries at the top of the add-on settings list: one finds settings by name inside every add-on's page, the other lists the last ten settings you changed this week. Neither runs anything until you open it. Each add-on's settings page also reopens where you stopped scrolling, kept per server
 - Console Support: right-stick window drag/resize, console text-entry and picker dialogs
 - Context Menu & Search Bar: multi-level context menu, movable expanding search bar, key-hint icons
@@ -26,7 +27,7 @@ Optionals for additional features:
 - Bug Reporting: a shared /xxxbugreport popup format used by every add-on
 - QR Codes: shows any text as a QR code in its own window, in parts when it's long; bug report boxes get a QR Code button
 - Activity Triggers: a shared table of "is the player doing X" checks
-- Scheduler: spreads work across frames within a time budget, staged add-on init, with an Adaptive switch and a per-frame slider in LibAPH's settings
+- Scheduler: spreads work across frames within a time budget, loops and sorting across frames, staged add-on init, with an Adaptive switch and a per-frame slider in LibAPH's settings
 - Memory Cleanup: the Auto Lua Memory Cleaner cleanup methods for any add-on, shown in Auto Lua Memory Cleaner when it is installed, plus a console hook for the game's Low Add-On memory warning so any add-on can free memory before the game disables add-ons
 - Saved Records: packs long number lists for SavedVariables, rounds results and seals them so edits show
 - Build Hashes: /libaphhash shows the release build hash of every add-on that reports one, and the SHA-256 of each of its files
@@ -38,6 +39,11 @@ Optionals for additional features:
 - Memory Display: Lua and add-on pool memory at the top right, on PC and console
 - Game Settings: FPS cap, and Limit Background FPS / Idle Power Reduction held off while measuring
 - House Travel: house destinations, random picks, and jumps that report when they fail
+- Map Marks: a pulsing circle or shape on the map, with ready-made color and shape settings
+- Fast Travel: nearest wayshrine, ways into a zone, the game's own travel dialogs and map pins by icon
+- Flash: highlights a control or list row and blinks it, following the row while a list scrolls
+- Skill Jump: opens the Skills screen on a skill and blinks it, on keyboard and controller
+- Quest Givers: reads quest giver spots from LibQuestData at runtime when it's installed
 - Graphs: pooled drawing for graphs that redraw often, with axis-step and time-tick helpers
 
 ## Remarks
